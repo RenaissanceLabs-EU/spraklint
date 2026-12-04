@@ -1,4 +1,4 @@
-# spraklint
+# språklint
 
 **Human review: none.**
 
