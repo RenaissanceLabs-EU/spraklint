@@ -13,37 +13,8 @@ python3 -m spraklint rules                # every feature as text
 python3 -m unittest                       # the tests; they also run the examples below
 ```
 
-What it is and how it works, in a text for it to read: written by a model
-(Claude Haiku, 2026-12-04) and left as it came.
-
 ```python
 >>> import spraklint
->>> text = (
-...     "Spraklint är ett litet program som markerar vad som är fel i en svensk text. "
-...     "Det används för att kolla datakvalitet, utvärdera vad språkmodeller skriver och kontrollera egen text. "
-...     'Programmet är byggt av "features". '
-...     "En feature är något man letar efter i texten, och den hittar alla ställen där det finns. "
-...     "Ett ställe bedöms på två sätt. "
-...     "Enligt boken, t.ex. TT:s stilbok, är det fel; felen räknas, och poängen är antal fel per 1000 ord. "
-...     "Där boken också säger vad man ska skriva istället föreslår spraklint det. "
-...     "Enligt datan räknas featuren i två högar, t.ex. översatt svenska och svenska skriven av svenskar. "
-...     "Varje träff drar texten mot den hög där featuren är vanligare, och summan blir textens lutning. "
-...     "Varje feature anger källan till sin regel. "
-...     "Ingen språkmodell läser texten, det är kod och räkning."
-... )
->>> print(spraklint.report(text, spraklint.check(text)))
-1:476 sv.tt.write_apart  fault
-  "istället" -> "i stället"
-  Write these apart: "i dag", "i stället", "framför allt", "till sist", "över huvud taget".
-<BLANKLINE>
-1 fault in 134 words, 7 for each 1000
-leans translated -2.6 (against native; 0 is balance)
-
-```
-
-The same from Python, on a sentence with more in it:
-
-```python
 >>> r = spraklint.check("Dessutom, vi vet att priset steg 25 % i går.")
 >>> for m in r.marks:
 ...     print(m.text, "|", m.feature.name, "|", "fault" if m.feature.fault else "leans")

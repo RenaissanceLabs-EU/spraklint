@@ -81,9 +81,9 @@ Rules not taken over:
   not among them (Juzek, arXiv 2605.25358, 2026-05-25).
 - The patterns of humanize-multilingual (MIT, 2026-12): 66 regex rules in nine languages, none Swedish.
 - Richness of vocabulary: the sign that held across 30 models (El Attar et al., arXiv 2606.04177).
-- A sentence nobody can follow: a first try at the README's example (Claude Haiku, 2026-12-04) held
+- A sentence nobody can follow: a text about spraklint by a model (Claude Haiku, 2026-12-04) held
   "en sak var att leta efter; den hittar var den finns" and got no fault and a leaning of +0.4.
-- An English word left as it is ("features", "featuren"), in the README's example, 2026-12-04.
+- An English word left as it is ("features", "featuren"), in a second such text, 2026-12-04.
 
 ## The tool itself
 
