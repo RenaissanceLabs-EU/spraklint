@@ -48,7 +48,8 @@ from typing import Callable, NamedTuple
 # so "1.000", "18:30" and "EU-länder" are one word each.
 WORD = re.compile(r"\w+(?:[.,:'’-]\w+)*")
 
-# What fit.py wrote: {leaning: {"against": the other pile, "rates": {feature: [against, toward]}, ...}}
+# What fit.py wrote: {leaning: {"against": the other pile, "rates": {feature: [against, toward]}}}.
+# Beside them, for the record and read by no code: "piles", "words", "heldout".
 SV_JSON = Path(__file__).with_name("sv.json")
 FITTED = json.loads(SV_JSON.read_text(encoding="utf-8")) if SV_JSON.exists() else {}
 

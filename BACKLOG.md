@@ -33,7 +33,7 @@ Features that mark a place and cannot say what to write instead: those that
 
 Not read yet: TT's other pages, and the group's skill tt-text-judge (30 rules in its `rules.json`).
 
-## translationese-swe (the old engine, 2026-11)
+## translationese-swe (2026-11)
 
 Rules not taken over:
 
@@ -89,6 +89,6 @@ Rules not taken over:
 
 - A stamp of the rules on every result, so that scores of different rule sets are not compared.
 - A leaning comes out about twice too large: features that fire together each count in full.
-- 39 features by the data have fewer than 20 hits in the piles; their marks are not shown.
+- 39 features by the data have fewer than 20 hits in the piles, 12 of them none: which way they lean rests on chance.
 - An export of the book features as a Vale style, to mark text in an editor.
 - More tags; a command that writes the corrected text.
