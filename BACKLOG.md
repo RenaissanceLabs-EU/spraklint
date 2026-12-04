@@ -19,6 +19,7 @@ the right use from the wrong:
 - Numbers up to twelve in letters; names of holidays: the book says "normalt" and "i huvudsak".
 - The abbreviations MS, CP, MC, PM, BH, EPA, IT in small letters: too often names.
 - Dates such as "2021-08-04": the book shows "den 4 augusti 2021" as a model, not as a ban.
+- "t.ex.": the book's sentence on expressions to write out does not name it; another book may.
 - "vild strejk": the book calls "olovlig strejk" more correct and forbids nothing. A fault tagged "advice"?
 - All-capital headlines, where the features on capitals misfire.
 
@@ -80,6 +81,9 @@ Rules not taken over:
   not among them (Juzek, arXiv 2605.25358, 2026-05-25).
 - The patterns of humanize-multilingual (MIT, 2026-12): 66 regex rules in nine languages, none Swedish.
 - Richness of vocabulary: the sign that held across 30 models (El Attar et al., arXiv 2606.04177).
+- A sentence nobody can follow: a first try at the README's example (Claude Haiku, 2026-12-04) held
+  "en sak var att leta efter; den hittar var den finns" and got no fault and a leaning of +0.4.
+- An English word left as it is ("features", "featuren"), in the README's example, 2026-12-04.
 
 ## The tool itself
 
