@@ -7,6 +7,162 @@
    699452
   ],
   "rates": {
+   "sv.particle.ju": [
+    0.944,
+    0.0422
+   ],
+   "sv.particle.nog": [
+    0.121,
+    0.0193
+   ],
+   "sv.particle.val": [
+    0.081,
+    0.0122
+   ],
+   "sv.particle.visst": [
+    0.0652,
+    0.015
+   ],
+   "sv.particle.namligen": [
+    0.407,
+    0.0122
+   ],
+   "sv.particle.anda": [
+    0.569,
+    0.185
+   ],
+   "sv.particle.alltsa": [
+    0.462,
+    0.112
+   ],
+   "sv.particle.stance": [
+    0.531,
+    0.112
+   ],
+   "sv.particle.da_inverted": [
+    0.081,
+    0.0379
+   ],
+   "sv.particle.da_straight": [
+    0.105,
+    0.0222
+   ],
+   "sv.particle.naturligtvis": [
+    0.726,
+    0.438
+   ],
+   "sv.particle.givetvis_forstas": [
+    0.298,
+    0.0808
+   ],
+   "sv.particle.dvs": [
+    0.6,
+    0.144
+   ],
+   "sv.particle.nu": [
+    1.94,
+    1.19
+   ],
+   "sv.verb.particle": [
+    0.531,
+    0.201
+   ],
+   "sv.verb.ta_itu_med": [
+    0.0523,
+    0.375
+   ],
+   "sv.pronoun.man": [
+    4.33,
+    2.36
+   ],
+   "sv.pronoun.det_ar": [
+    3.82,
+    2.41
+   ],
+   "sv.pronoun.poss_first": [
+    3.8,
+    5.59
+   ],
+   "sv.pronoun.poss_third": [
+    1.04,
+    2.69
+   ],
+   "sv.pronoun.han_hon": [
+    0.792,
+    1.8
+   ],
+   "sv.pronoun.ni": [
+    0.775,
+    1.28
+   ],
+   "sv.future.kommer_att": [
+    1.92,
+    4.29
+   ],
+   "sv.future.ska": [
+    6.43,
+    2.81
+   ],
+   "sv.calque.skulle_vilja": [
+    0.282,
+    0.939
+   ],
+   "sv.verb.jag_vill": [
+    2.86,
+    1.99
+   ],
+   "sv.verb.tycka": [
+    1.33,
+    0.224
+   ],
+   "sv.verb.anse": [
+    1.12,
+    1.08
+   ],
+   "sv.word.valdigt": [
+    0.769,
+    0.158
+   ],
+   "sv.word.mycket_adjective": [
+    1.25,
+    1.49
+   ],
+   "sv.word.sjalvklart": [
+    0.299,
+    0.0436
+   ],
+   "sv.pronoun.den_har": [
+    0.168,
+    0.903
+   ],
+   "sv.word.bland_annat": [
+    0.581,
+    0.035
+   ],
+   "sv.connective.samt": [
+    0.778,
+    0.267
+   ],
+   "sv.word.bra": [
+    1.24,
+    0.378
+   ],
+   "sv.verb.bli": [
+    2.5,
+    1.56
+   ],
+   "sv.verb.tro": [
+    1.11,
+    0.52
+   ],
+   "sv.verb.handlar_om": [
+    0.821,
+    0.381
+   ],
+   "sv.verb.far": [
+    1.58,
+    0.906
+   ],
    "sv.calque.faktum": [
     0.0939,
     0.328
@@ -19,37 +175,325 @@
     0.0108,
     0.0407
    ],
-   "sv.calque.skulle_vilja": [
-    0.282,
-    0.939
+   "sv.calque.pa_marken": [
+    0.000717,
+    0.00643
    ],
-   "sv.future.kommer_att": [
-    1.92,
-    4.29
+   "sv.calque.pa_basis": [
+    0.000717,
+    0.00929
    ],
-   "sv.future.ska": [
-    6.43,
-    2.81
+   "sv.calque.med_detta_sagt": [
+    0.00215,
+    0.0136
    ],
-   "sv.particle.ju": [
-    0.944,
-    0.0422
+   "sv.calque.pa_samma_gang": [
+    0.00502,
+    0.0536
    ],
-   "sv.particle.namligen": [
-    0.407,
+   "sv.calque.tydligt_att": [
+    0.00502,
+    0.0493
+   ],
+   "sv.calque.de_av_oss": [
+    0.000717,
+    0.0207
+   ],
+   "sv.calque.i_det_forflutna": [
+    0.000717,
+    0.0164
+   ],
+   "sv.calque.i_det_att": [
+    0.000717,
+    0.0179
+   ],
+   "sv.calque.med_avseende_pa": [
+    0.00645,
+    0.118
+   ],
+   "sv.calque.nar_det_ror": [
+    0.000717,
+    0.134
+   ],
+   "sv.calque.rorande": [
+    0.000717,
+    0.0179
+   ],
+   "sv.calque.kanner_till_att": [
+    0.00645,
+    0.0307
+   ],
+   "sv.calque.mojligt_for": [
+    0.0237,
+    0.158
+   ],
+   "sv.calque.detta_sarskilda": [
+    0.00502,
+    0.0622
+   ],
+   "sv.calque.lat_oss_vara_tydliga": [
+    0.000717,
+    0.00786
+   ],
+   "sv.calque.tycks_mig": [
+    0.00215,
+    0.0279
+   ],
+   "sv.calque.haller_fullstandigt_med": [
+    0.000717,
     0.0122
    ],
-   "sv.particle.anda": [
-    0.569,
-    0.185
+   "sv.calque.inflytande_pa": [
+    0.000717,
+    0.0164
    ],
-   "sv.pronoun.man": [
-    4.33,
-    2.36
+   "sv.calque.under_dessa_omstandigheter": [
+    0.000717,
+    0.0393
    ],
-   "sv.verb.tycka": [
-    1.33,
-    0.224
+   "sv.calque.harda_arbete": [
+    0.00358,
+    0.0365
+   ],
+   "sv.calque.misslyckande_att": [
+    0.00358,
+    0.025
+   ],
+   "sv.calque.ta_en_titt": [
+    0.000717,
+    0.0122
+   ],
+   "sv.calque.det_slags": [
+    0.00215,
+    0.0322
+   ],
+   "sv.calque.det_antal": [
+    0.000717,
+    0.0179
+   ],
+   "sv.calque.skalet_till_varfor": [
+    0.0151,
+    0.0679
+   ],
+   "sv.calque.vid_en_tid_da": [
+    0.00215,
+    0.0179
+   ],
+   "sv.calque.i_sig_sjalv": [
+    0.00789,
+    0.0264
+   ],
+   "sv.calque.i_ett_forsok_att": [
+    0.00215,
+    0.00786
+   ],
+   "sv.calque.bara_ratt_att": [
+    0.000717,
+    0.0207
+   ],
+   "sv.calque.argumentera_att": [
+    0.000717,
+    0.005
+   ],
+   "sv.calque.rora_oss_framat": [
+    0.000717,
+    0.00214
+   ],
+   "sv.calque.jamn_spelplan": [
+    0.000717,
+    0.005
+   ],
+   "sv.calque.sa_vi": [
+    0.00215,
+    0.109
+   ],
+   "sv.calque.de_senaste_tva": [
+    0.00932,
+    0.0822
+   ],
+   "sv.calque.denna_eftermiddag": [
+    0.00358,
+    0.102
+   ],
+   "sv.calque.en_fraga_om": [
+    0.00645,
+    0.0179
+   ],
+   "sv.calque.basta_praxis": [
+    0.00789,
+    0.0379
+   ],
+   "sv.calque.valkomna": [
+    0.316,
+    0.85
+   ],
+   "sv.calque.sakerstalla": [
+    0.0796,
+    0.262
+   ],
+   "sv.calque.se_fram_emot": [
+    0.0495,
+    0.107
+   ],
+   "sv.calque.gor_mening": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.kan_inte_vanta": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.tanka_igen": [
+    0.000717,
+    0.00214
+   ],
+   "sv.calque.mark_mina_ord": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.over_manen": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.fasta_vikt_till": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.i_en_vidare_mening": [
+    0.000717,
+    0.00214
+   ],
+   "sv.calque.medan_vi_talar": [
+    0.000717,
+    0.00357
+   ],
+   "sv.calque.i_slutet_av_dagen": [
+    0.000717,
+    0.00214
+   ],
+   "sv.calque.i_sammanhanget_av": [
+    0.000717,
+    0.00214
+   ],
+   "sv.calque.for_att_vara_arlig": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.komma_upp_med": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.i_en_position_att": [
+    0.000717,
+    0.00214
+   ],
+   "sv.calque.med_respekt_till": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.betala_uppmarksamhet": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.inte_for_att_namna": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.en_gang_och_for_alla": [
+    0.000717,
+    0.000715
+   ],
+   "sv.calque.nar_allt_ar_sagt_och_gjort": [
+    0.000717,
+    0.000715
+   ],
+   "sv.word.klart_att": [
+    0.0911,
+    0.00643
+   ],
+   "sv.word.inflytande_over": [
+    0.028,
+    0.0107
+   ],
+   "sv.calque.forsoka_att": [
+    0.0351,
+    0.162
+   ],
+   "sv.verb.forsoka_infinitive": [
+    0.407,
+    0.418
+   ],
+   "sv.calque.preposition_vilken": [
+    0.333,
+    0.723
+   ],
+   "sv.connective.native": [
+    4.75,
+    1.87
+   ],
+   "sv.connective.ocksa": [
+    5.34,
+    2.21
+   ],
+   "sv.connective.i_synnerhet": [
+    0.0652,
+    0.541
+   ],
+   "sv.connective.i_sjalva_verket": [
+    0.0366,
+    0.172
+   ],
+   "sv.connective.icke_desto_mindre": [
+    0.00932,
+    0.0393
+   ],
+   "sv.connective.sammanfattningsvis": [
+    0.0194,
+    0.0679
+   ],
+   "sv.connective.foljaktligen": [
+    0.0523,
+    0.109
+   ],
+   "sv.connective.forst_och_framst": [
+    0.0466,
+    0.122
+   ],
+   "sv.connective.till_sist": [
+    0.0566,
+    0.127
+   ],
+   "sv.connective.hur_som_helst": [
+    0.0122,
+    0.0465
+   ],
+   "sv.connective.av_detta_skal": [
+    0.0165,
+    0.0693
+   ],
+   "sv.connective.i_allmanhet": [
+    0.0394,
+    0.0836
+   ],
+   "sv.connective.med_andra_ord": [
+    0.0265,
+    0.0379
+   ],
+   "sv.connective.mot_bakgrund_av_detta": [
+    0.00932,
+    0.0122
+   ],
+   "sv.connective.no_att": [
+    0.171,
+    0.0422
+   ],
+   "sv.connective.no_som": [
+    0.267,
+    0.428
+   ],
+   "sv.connective.som": [
+    0.637,
+    0.494
    ],
    "sv.start.och": [
     0.0122,
@@ -60,13 +504,29 @@
     0.741
    ],
    "sv.start.adverb_comma": [
-    0.0466,
-    0.265
+    0.0681,
+    0.371
+   ],
+   "sv.start.adverb_no_comma": [
+    5.28,
+    3.79
+   ],
+   "sv.punct.no_comma_before_clause": [
+    0.147,
+    0.434
+   ],
+   "sv.punct.comma_before_clause": [
+    2.67,
+    2.11
+   ],
+   "sv.punct.parens": [
+    0.11,
+    0.269
    ]
   },
   "heldout": {
    "texts": 636,
-   "auc": 0.907
+   "auc": 0.968
   }
  }
 }

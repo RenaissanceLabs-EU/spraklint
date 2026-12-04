@@ -89,8 +89,8 @@ def rx(pattern, flags=re.IGNORECASE):
 def features(only=(), skip=()):
     """The features, narrowed by the start of their names.
 
-    >>> [f.name for f in features(only=["sv.tt"], skip=["sv.tt.clock"])]
-    ['sv.tt.percent', 'sv.tt.thousands', 'sv.tt.abbrev']
+    >>> [f.name for f in features(only=["sv.tt.percent", "sv.tt.c"], skip=["sv.tt.clock"])]
+    ['sv.tt.percent']
     """
     from .sv import FEATURES  # here, because sv.py takes Feature and rx from this file
 

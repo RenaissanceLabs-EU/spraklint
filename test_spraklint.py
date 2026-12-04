@@ -38,7 +38,7 @@ class EveryFeature(unittest.TestCase):
     def test_names_where_its_rule_comes_from(self):
         for f in features():
             with self.subTest(f.name):
-                self.assertRegex(f.source, r"TT-språket|\(\d{4}\)|Ours, found in .* on \d{4}-\d\d-\d\d")
+                self.assertRegex(f.source, r"TT-språket|\(\d{4}\)|Ours, (found in|added to) .* on \d{4}-\d\d-\d\d")
 
     def test_fitted_rates_belong_to_a_feature(self):
         names = {f.name for f in features()}
@@ -73,6 +73,12 @@ class Faults(unittest.TestCase):
                 self.assertEqual(check(fine).faults, [])
 
 
+    def test_no_line_of_not_faults_txt_holds_a_fault(self):
+        for fine in Path(__file__).with_name("not_faults.txt").read_text(encoding="utf-8").splitlines():
+            with self.subTest(fine):
+                self.assertEqual([m.feature.name for m in check(fine).faults], [])
+
+
 class Leaning(unittest.TestCase):
     native = "Det är ju så man gör, tycker jag. Vi ska nämligen rösta ändå."
     translated = "Först av allt, jag skulle vilja peka på det faktum att vi kommer att rösta. Och vi kommer att vinna."
@@ -82,7 +88,7 @@ class Leaning(unittest.TestCase):
         self.assertGreater(check(self.translated).leaning["translated"], 0)
 
     def test_a_hit_that_leans_is_a_mark_but_not_a_fault(self):
-        r = check("Vi beklagar det faktum att ni kom.")
+        r = check("Vi beklagar det faktum att ni kom.", only=["sv.calque.faktum"])
         (m,) = r.marks
         self.assertEqual((m.text, m.feature.fault), ("det faktum att", False))
         self.assertEqual((r.faults, r.score), ([], 0))
