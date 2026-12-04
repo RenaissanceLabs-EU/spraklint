@@ -18,6 +18,8 @@ import re
 
 from . import Feature, rx
 
+# The bounds of a word, for where one stands at an end of a pattern. Inside a pattern
+# (after another lookbehind, or in one branch of a choice) the same two are written out.
 W = r"(?<![\w-])"  # the start of a word, not inside a hyphenated compound
 E = r"(?![\w-])"  # the end of a word
 START = r"(?:^|(?<=[.!?]\s))"  # the start of a sentence or of a line
@@ -558,7 +560,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.government_caps",
-        rx(MID + r"(?:[A-ZÅÄÖ][a-zåäö]+(?:departementet|utskottet)|Regeringen|Riksdagen)s?(?![\w-])", 0, replace=small_first),
+        rx(MID + r"(?:[A-ZÅÄÖ][a-zåäö]+(?:departementet|utskottet)|Regeringen|Riksdagen)s?" + E, 0, replace=small_first),
         'Departments, the government and the parliament take lower case: "finansdepartementet", "riksdagen".',
         "Beslutet fattades av Finansdepartementet och Riksdagen.",
         TT_VERSALER + '"Departementen skrivs med liten begynnelsebokstav eftersom de är både namn och benämningar." '
