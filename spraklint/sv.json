@@ -1,0 +1,72 @@
+{
+ "translated": {
+  "against": "native",
+  "piles": "Europarl v7, the Swedish side, in runs of 500 words. native: speeches given in Swedish; translated: speeches given in English and translated by the parliament. Counted in the sessions of 1997 to 2004-06, held out: 2004-07 to 2006 (the trn and val splits of translationese-swe).",
+  "words": [
+   697369,
+   699452
+  ],
+  "rates": {
+   "sv.calque.faktum": [
+    0.0939,
+    0.328
+   ],
+   "sv.calque.forst_av_allt": [
+    0.00358,
+    0.0393
+   ],
+   "sv.calque.spendera": [
+    0.0108,
+    0.0407
+   ],
+   "sv.calque.skulle_vilja": [
+    0.282,
+    0.939
+   ],
+   "sv.future.kommer_att": [
+    1.92,
+    4.29
+   ],
+   "sv.future.ska": [
+    6.43,
+    2.81
+   ],
+   "sv.particle.ju": [
+    0.944,
+    0.0422
+   ],
+   "sv.particle.namligen": [
+    0.407,
+    0.0122
+   ],
+   "sv.particle.anda": [
+    0.569,
+    0.185
+   ],
+   "sv.pronoun.man": [
+    4.33,
+    2.36
+   ],
+   "sv.verb.tycka": [
+    1.33,
+    0.224
+   ],
+   "sv.start.och": [
+    0.0122,
+    0.144
+   ],
+   "sv.start.men": [
+    0.372,
+    0.741
+   ],
+   "sv.start.adverb_comma": [
+    0.0466,
+    0.265
+   ]
+  },
+  "heldout": {
+   "texts": 636,
+   "auc": 0.907
+  }
+ }
+}
