@@ -3,13 +3,15 @@ import contextlib
 import doctest
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
 import spraklint
 import spraklint.fit
-from spraklint import FITTED, check, features, rates
+from spraklint import FITTED, check, corrected, features, rates
+from spraklint.sv import TAGS
 
 
 def load_tests(loader, tests, ignore):
@@ -79,6 +81,41 @@ class Faults(unittest.TestCase):
                 self.assertEqual([m.feature.name for m in check(fine).faults], [])
 
 
+class Replacements(unittest.TestCase):
+    def test_a_mark_whose_feature_cannot_say_has_none(self):
+        (m,) = check("Det kom ett 25-tal personer.").faults  # 20 or 30? Only the writer knows.
+        self.assertIsNone(m.replacement)
+
+    def test_corrected_makes_every_replacement(self):
+        text = "Idag skall vi, dvs. alla, se på TV kl 18:30 osv. Sedan sover vi."
+        self.assertEqual(
+            corrected(text, check(text).marks),
+            "I dag ska vi, det vill säga alla, se på tv kl 18.30 och så vidare. Sedan sover vi.",
+        )
+
+    def test_a_replacement_says_nothing_where_the_right_word_is_another(self):
+        marks = check("En 25 %-ig ökning kostar 1 kr för NATO:s del.").faults
+        self.assertEqual([m.replacement for m in marks], [None, None, "Natos"])
+
+    def test_what_is_corrected_holds_no_new_fault(self):
+        for f in features():
+            marks = check(f.example).marks
+            mended = corrected(f.example, marks)
+            with self.subTest(f.name):
+                left = {m.feature.name for m in check(mended).faults}
+                self.assertLessEqual(left, {m.feature.name for m in marks if m.replacement is None})
+
+
+class Tags(unittest.TestCase):
+    def test_every_tag_is_said_once_and_every_tag_said_is_used(self):
+        self.assertEqual({tag for f in features() for tag in f.tags}, set(TAGS))
+
+    def test_advice_is_what_the_book_words_as_advice(self):
+        for f in features(only=["sv.tt"]):
+            with self.subTest(f.name):
+                self.assertEqual("advice" in f.tags, bool(re.search(r"(?i)\bundvik|\bbör\b|föredra", f.source)))
+
+
 class Leaning(unittest.TestCase):
     native = "Det är ju så man gör, tycker jag. Vi ska nämligen rösta ändå."
     translated = "Först av allt, jag skulle vilja peka på det faktum att vi kommer att rösta. Och vi kommer att vinna."
@@ -116,7 +153,7 @@ class CommandLine(unittest.TestCase):
             path = Path(d, "essay.txt")
             path.write_text("Vi vet det.\nPriset steg 25 % i går.\n", encoding="utf-8")
             out = self.run_main("check", str(path), "--only", "sv.tt")
-        self.assertIn('2:13 sv.tt.percent  fault\n  "25 %"', out)
+        self.assertIn('2:13 sv.tt.percent  fault\n  "25 %" -> "25 procent"', out)
         self.assertIn("1 fault in 8 words", out)
 
     def test_check_a_jsonl_file_prints_one_result_a_line(self):
@@ -125,6 +162,7 @@ class CommandLine(unittest.TestCase):
             path.write_text('{"text": "Det kostar 5 %."}\n{"text": "Det kostar fem procent."}\n', encoding="utf-8")
             first, second = map(json.loads, self.run_main("check", str(path)).splitlines())
         self.assertEqual((len(first["marks"]), second["score"]), (1, 0))
+        self.assertEqual((first["marks"][0]["replacement"], first["marks"][0]["tags"]), ("5 procent", []))
 
     def test_rules_prints_every_feature(self):
         out = self.run_main("rules")

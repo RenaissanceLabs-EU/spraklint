@@ -102,11 +102,65 @@ CONNECTIVE = (
     + " (connpunct.calque_connectives)."
 )
 
+# Tags: free labels on a feature, each said once here. They say what a feature is about,
+# never how it is judged. --only and --skip take them.
+TAGS = {
+    "advice": 'The book words it as advice ("undvik", "bör", "att föredra"), not as a ban.',
+}
+
+# ---- what to write instead: the tables the replacements of the book features look in
+LAST_POINT = r"(?:\.(?!\s+[A-ZÅÄÖ]|\s*$))?"  # a point after an abbreviation, unless it also ends the sentence
+WRITTEN_OUT = {
+    "bla": "bland annat", "mfl": "med flera", "dvs": "det vill säga", "etc": "etcetera", "mm": "med mera",
+    "osv": "och så vidare", "od": "och dylikt", "odyl": "och dylikt", "ca": "cirka",
+    "mkr": "miljoner kronor", "mdr": "miljarder", "milj": "miljoner", "proc": "procent", "kr": "kronor",
+}
+PLURAL = {
+    "dollars": "dollar", "euros": "euro", "oscars": "Oscar", "containers": "containrar", "studios": "studior",
+    "videos": "videor",
+}
+SKATTEREFORM = {
+    "skattereform": "skatteomläggning", "skattereformen": "skatteomläggningen",
+    "skattereformer": "skatteomläggningar", "skattereformerna": "skatteomläggningarna",
+}
+SWEAR = {"f-n": "fan", "j-la": "jävla", "j-lar": "jävlar", "j-vlar": "jävlar", "djeflar": "jävlar"}
+# only the names the book itself normalises; for the others the feature says nothing
+NORMALISED = {
+    "iPhone": "Iphone", "GöteborgsOperan": "Göteborgsoperan", "SpaceX": "Space X", "AstraZeneca": "Astra Zeneca",
+}
+# TT-språket's list "Skriv isär": the word as it is wrongly joined, and as the book writes it
+APART = {
+    "idag": "i dag", "igår": "i går", "igång": "i gång", "ikapp": "i kapp", "ikraft": "i kraft", "ifred": "i fred",
+    "ifråga": "i fråga", "istånd": "i stånd", "istället": "i stället", "isänder": "i sänder", "alltfler": "allt fler",
+    "efterhand": "efter hand", "framförallt": "framför allt", "fördenskull": "för den skull",
+    "förövrigt": "för övrigt", "fördetta": "före detta", "nuförtiden": "nu för tiden",
+    "någotsånär": "något så när", "omintet": "om intet", "rentav": "rent av", "runtomkring": "runt omkring",
+    "runtom": "runt om", "tillsist": "till sist", "tillsvidare": "tills vidare", "tillvara": "till vara",
+    "tillgodo": "till godo", "tillfreds": "till freds", "tilldess": "till dess", "tillhands": "till hands",
+    "tillkänna": "till känna", "tillmötes": "till mötes", "tillpass": "till pass", "tillreds": "till reds",
+    "tillsynes": "till synes", "tillspillo": "till spillo", "tillväga": "till väga", "tillövers": "till övers",
+    "underhand": "under hand", "undertiden": "under tiden", "varsin": "var sin",
+    "överhuvudtaget": "över huvud taget", "överhövan": "över hövan", "överlag": "över lag",
+    "överstyr": "över styr", "överända": "över ända",
+}
+
+
+def small(m):
+    """A replacement: the hit in small letters."""
+    return m.group().lower()
+
+
+def small_first(m):
+    """A replacement: the hit with a small first letter."""
+    return m.group()[:1].lower() + m.group()[1:]
+
+
 FEATURES = [
     # ---------------------------------------------------------------- by the book
     Feature(
         "sv.tt.percent",
-        rx(r"\d+(?:,\d+)?\s?%"),
+        # "25 %-ig" is marked too, but there the word is another ("25-procentig"): nothing to say
+        rx(r"(\d+(?:,\d+)?)\s?%", replace=lambda m: None if m.string.startswith("-", m.end()) else m.group(1) + " procent"),
         'Write out "procent" instead of the sign %.',
         "Priset steg 25 % i går.",
         TT_SIFFROR + '"TT använder inte tecknet % och vanligen inte heller förkortningen proc '
@@ -116,7 +170,7 @@ FEATURES = [
     Feature(
         "sv.tt.clock",
         # only after "klockan" or "kl": a bare 3:16 is as often a verse, a scale or a race time
-        rx(W + r"(?:klockan|kl\.?)\s?(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])"),
+        rx(W + r"((?:klockan|kl\.?)\s?(?:[01]?\d|2[0-3])):([0-5]\d)(?![\d:])", replace=r"\1.\2"),
         'A clock time takes a point, not a colon: "klockan 18.30".',
         "Mötet börjar klockan 18:30.",
         TT_SIFFROR + '"Vi använder punkt för att skilja timmar och minuter åt"',
@@ -124,7 +178,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.thousands",
-        rx(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d|[.,]\d)"),
+        rx(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d|[.,]\d)", replace=lambda m: m.group().replace(".", " ")),
         'Thousands are set apart by a space, not a point: "1 609 000".',
         "Det kom 1.000 personer.",
         TT_SIFFROR + '"Ingen punkt sätts ut för att markera tusental eller därutöver: 1 609 000."',
@@ -132,10 +186,12 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.abbrev",
-        # "ca" only before a number: "Ca" is also calcium
+        # "ca" only before a number: "Ca" is also calcium. Those that end a list ("osv.") leave
+        # their last point outside the hit where it also ends the sentence.
         rx(
-            r"(?<![\w/-])(?:(?:bl\.\s?a\.?|bl\sa|m\.\s?fl\.?|m\sfl|d\.\s?v\.\s?s\.?|dvs\.?|etc\.?|m\.\s?m\.|"
-            r"o\.\s?s\.\s?v\.?|osv\.?|o\.\s?d(?:yl)?\.)(?!\w)|ca\.?(?=\s\d))"
+            r"(?<![\w/-])(?:(?:bl\.\s?a\.?|bl\sa|d\.\s?v\.\s?s\.?|dvs\.?|(?:m\.\s?fl|m\sfl|etc|m\.\s?m|"
+            r"o\.\s?s\.\s?v|osv|o\.\s?d(?:yl)?)" + LAST_POINT + r")(?!\w)|ca\.?(?=\s\d))",
+            replace=lambda m: WRITTEN_OUT[re.sub(r"[^a-zåäö]", "", m.group().lower())],
         ),
         'Write the expression out: "bland annat", "cirka", "det vill säga", "och så vidare".',
         "Det gäller bl.a. skatter, dvs. ca 50 kronor.",
@@ -146,7 +202,7 @@ FEATURES = [
     # ---------------------------------------------------------------- Siffror
     Feature(
         "sv.tt.nr",
-        rx(W + r"nr\.?\s?\d"),
+        rx(W + r"nr\.?\s?(\d+)", replace=r"nummer \1"),
         'Write "nummer" instead of the abbreviation "nr".',
         "Han bor i rum nr 28.",
         TT_SIFFROR + '"Notera att TT inte använder förkortningen nr."',
@@ -155,7 +211,11 @@ FEATURES = [
     Feature(
         "sv.tt.money_abbrev",
         # only after a number: "kr" or "milj" alone may be a name or a quoted abbreviation
-        rx(r"\d+(?:[ ,.]\d+)*\s?(?:mkr|mdr|milj|proc|kr)(?!\w)"),
+        rx(
+            r"(\d+(?:[ ,.]\d+)*)\s?(mkr|mdr|milj|proc|kr)(?!\w)",
+            # "1 kr" is "1 krona", not "1 kronor": nothing to say
+            replace=lambda m: None if m.group(1) == "1" else m.group(1) + " " + WRITTEN_OUT[m.group(2).lower()],
+        ),
         'Write out "miljoner", "miljarder", "procent" and "kronor".',
         "Vinsten blev 3,6 mkr och priset 25 kr.",
         TT_SIFFROR + '"TT använder inte förkortningarna mkr, mdr, milj, proc och kr."',
@@ -163,7 +223,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.precise_tiden",
-        rx(r"(?<![\d.])(?:[01]?\d|2[0-3])\.[0-5]\d-tiden"),
+        rx(r"(?<![\d.])((?:[01]?\d|2[0-3])\.[0-5]\d)-tiden", replace=r"\1"),
         'A precise time takes no "-tiden": write "vid 18.30" or "strax före klockan 19".',
         "Larmet kom vid 18.30-tiden.",
         TT_SIFFROR + '"Skriv inte 18.30-tiden, eftersom slutledet ”-tiden” är ett vidare uttryck '
@@ -181,7 +241,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.tredjedels",
-        rx(W + r"två\s+tredjedels" + E),
+        rx(W + r"två\s+tredjedels" + E, replace="två tredjedelars"),
         'Write "två tredjedelars majoritet", not "två tredjedels".',
         "Förslaget fick två tredjedels majoritet.",
         TT_SIFFROR + '"Det heter två tredjedelars majoritet, inte två tredjedels."',
@@ -190,7 +250,7 @@ FEATURES = [
     Feature(
         "sv.tt.i_tiotusentals",
         # only before a stop: "i tiotusentals år" (for tens of thousands of years) is correct
-        rx(W + r"i\s+(?:tio|hundra)?tusentals(?=\s*(?:[.,;:!?)]|$))"),
+        rx(W + r"i\s+(?:tio|hundra)?tusentals(?=\s*(?:[.,;:!?)]|$))", replace=lambda m: m.group()[:-1]),
         'Write "i tiotusental" or "tiotusentals", not "i tiotusentals".',
         "De demonstrerade i tiotusentals.",
         TT_SIFFROR + '"Det heter tiotusentals eller i tiotusental, men inte i tiotusentals."',
@@ -207,17 +267,18 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.e_road_definite",
-        rx(W + r"E\d{1,2}:an" + E, 0),
+        rx(W + r"(E\d{1,2}):an" + E, 0, replace=r"\1"),
         'A European road takes no definite form: write "E6", not "E6:an".',
         "Olyckan skedde på E6:an i går.",
         TT_FORKORTNINGAR + '"Undvik bestämd form på Europavägar (skriv E6 och inte E6:an)."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.lower_words",
         # "TV4" is a name: no letter or digit may follow; "MC", "PM", "BH", "EPA" left out
         # (a rapper's MC, the time PM, Bosnia's BH, the US agency EPA)
-        rx(W + r"(?:TV|VD|DNA|SMS|UFO|PVC|VVS|CD|PC|ID|OB(?=-)|PR(?=-)|PET(?=-)|ROT(?=-))(?!\w)", 0),
+        rx(W + r"(?:TV|VD|DNA|SMS|UFO|PVC|VVS|CD|PC|ID|OB(?=-)|PR(?=-)|PET(?=-)|ROT(?=-))(?!\w)", 0, replace=small),
         'These abbreviations have become words and are written in lower case: "tv", "vd", "dna", "sms".',
         "Bolagets VD syntes på TV:n.",
         TT_FORKORTNINGAR + '"En del förkortningar har med tiden blivit självständiga ord i svenskan och dessa '
@@ -229,7 +290,7 @@ FEATURES = [
         "sv.tt.lower_medical",
         # "MS" and "CP" left out: "MS Estonia" is a ship, and both are common initials;
         # before a capital it is part of a name ("HIV-Sverige")
-        rx(W + r"(?:ADHD|DAMP|AIDS|HIV|SARS|TBC|EHEC)(?!\w|-[A-ZÅÄÖ])", 0),
+        rx(W + r"(?:ADHD|DAMP|AIDS|HIV|SARS|TBC|EHEC)(?!\w|-[A-ZÅÄÖ])", 0, replace=small),
         'Write medical terms in lower case: "adhd", "aids", "hiv", "sars", "tbc".',
         "Hon fick diagnosen ADHD och han har HIV.",
         TT_FORKORTNINGAR + '"Samma sak gäller medicinska begrepp som adhd, damp, aids, hiv, sars, cp, ms, '
@@ -238,16 +299,17 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.lower_tech",
-        rx(W + r"(?:ADSL|DVD|GPS|GPRS|MMS|MP3|URL|VHS|DAB(?=-)|QR(?=-)|SIM(?=-))(?!\w)", 0),
+        rx(W + r"(?:ADSL|DVD|GPS|GPRS|MMS|MP3|URL|VHS|DAB(?=-)|QR(?=-)|SIM(?=-))(?!\w)", 0, replace=small),
         'Write technical terms in lower case: "dvd", "gps", "mms", "qr-kod", "sim-kort".',
         "Han köpte en DVD och ett nytt SIM-kort.",
         TT_FORKORTNINGAR + '"I några fall är små bokstäver att föredra därför att besläktade ord brukar skrivas '
         'gement."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.lower_covid",
-        rx(W + r"(?:COVID|" + MID + r"Covid)(?![a-zA-Z])", 0),
+        rx(W + r"(?:COVID|" + MID + r"Covid)(?![a-zA-Z])", 0, replace=small),
         'Write "covid-19" in lower case.',
         "Han insjuknade i COVID-19 i mars.",
         TT_VERSALER + '"Andra sjukdomar, tillstånd och smittoämnen som oftast betecknas med förkortningar '
@@ -256,7 +318,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.word_abbrev_caps",
-        rx(W + r"(?:NATO|IKEA|SIDA|JAS|SAAB|NASA|FIFA|UEFA|UNICEF|UNESCO|OPEC|SÄPO)(?![a-zA-ZåäöÅÄÖ])", 0),
+        rx(W + r"(?:NATO|IKEA|SIDA|JAS|SAAB|NASA|FIFA|UEFA|UNICEF|UNESCO|OPEC|SÄPO)(?::s)?(?![a-zA-ZåäöÅÄÖ])", 0, replace=lambda m: m.group().capitalize().replace(":", "")),
         'An abbreviation said as a word takes one capital: "Nato", "Ikea", "Sida", "Jas".',
         "Sverige söker medlemskap i NATO.",
         TT_FORKORTNINGAR + '"Namnförkortningar på företag, organisationer och dylikt som uttalas som ord skrivs '
@@ -265,7 +327,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.word_abbrev_colon",
-        rx(W + r"[A-ZÅÄÖ][a-zåäö]{2,}:s(?!\w)", 0),
+        rx(W + r"[A-ZÅÄÖ][a-zåäö]{2,}:s(?!\w)", 0, replace=lambda m: m.group().replace(":", "")),
         'A name said as a word takes its genitive without a colon: "Natos", "Sidas".',
         "Det är Nato:s största övning.",
         TT_FORKORTNINGAR + '"Till förkortningar som uttalas som ord fogas genitivändelsen utan kolon: Natos, Sidas."',
@@ -273,12 +335,13 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.mbl_verb",
-        rx(W + r"mbl:a(?:r|de|t|s)?" + E),
+        rx(W + r"mbl:a((?:r|de|t|s)?)" + E, replace=r"mbl-förhandla\1"),
         'Write "mbl-förhandla", not the verb "mbl:a".',
         "Facket vill mbl:a frågan.",
         TT_FORKORTNINGAR + '"Även ”att mbl:a” förekommer, men eftersom det kan vara svårare att uppfatta '
         'verbformen undviker vi den."',
         fault=True,
+        tags=("advice",),
     ),
     # ---------------------------------------------------------------- Ordformer
     Feature(
@@ -289,7 +352,8 @@ FEATURES = [
             r"(?:(?<=\bjag\s)|(?<=\bdu\s)|(?<=\bhan\s)|(?<=\bhon\s)|(?<=\bvi\s)|(?<=\bni\s)|(?<=\bde\s)|"
             r"(?<=\bman\s)|(?<=\bsom\s)|(?<=\bdet\s)|(?<=\bvad\s)|(?<=\bhur\s))skall" + E
             + r"|" + W + r"skall(?=\s+(?:inte|ej|vi|jag|du|han|hon|ni|de|det|man|också|nu|ha|vara|bli|kunna|"
-            r"göra|ske|gälla|få|ta|ge)\b)"
+            r"göra|ske|gälla|få|ta|ge)\b)",
+            replace="ska",
         ),
         'Write "ska", not "skall".',
         "Regeringen skall inte ändra lagen.",
@@ -299,7 +363,7 @@ FEATURES = [
     Feature(
         "sv.tt.sa",
         # lower case, or "Sa" opening a sentence; "SA" and a "Sa" inside a sentence are names
-        rx(r"(?:" + START + r"Sa|" + W + r"sa)" + E, re.MULTILINE),
+        rx(r"(?:" + START + r"Sa|" + W + r"sa)" + E, re.MULTILINE, replace="sade"),
         'Write "sade", not "sa".',
         "Det är svårt, sa han.",
         TT_ORDFORMER + '"TT använder formerna sade och ska."',
@@ -317,21 +381,24 @@ FEATURES = [
         TT_ORDFORMER + '"Undvik osköna och tvetydiga former av typen utta, påta, motta." '
         '"Skriv i stället ta ut, ta på, ta emot."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.plural_s",
         # only after a count: "en dollars värde" and "Oscars hund" are genitives
         rx(
-            W + COUNT + r"\s+(?:dollars|euros|oscars|containers|studios|videos)" + E
+            W + COUNT + r"\s+(?:dollars|euros|oscars|containers|studios|videos)" + E,
+            replace=lambda m: re.sub(r"\w+$", lambda word: PLURAL[word.group().lower()], m.group()),
         ),
         'No plural "-s": write "flera dollar", "flera euro", "flera Oscar", "containrar", "videor".',
         "Lånet var på 5 miljoner dollars.",
         TT_ORDFORMER + '"Ändelsen s för att beteckna plural bör undvikas." "alltså inte dollars, euros, Oscars."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.ett_massmedia",
-        rx(W + r"ett\s+massmedia" + E),
+        rx(W + r"ett\s+massmedia" + E, replace="ett massmedium"),
         'Write "ett massmedium"; "massmedia" is a plural.',
         "Tv är ett massmedia.",
         TT_ORDFORMER + '"Varianten massmedia kan accepteras men inte ett massmedia."',
@@ -340,7 +407,7 @@ FEATURES = [
     Feature(
         "sv.tt.singular_media",
         # an adjective in -sk without the plural -a: "svensk media"
-        rx(W + r"[a-zåäö]+sk\s+media" + E),
+        rx(W + r"([a-zåäö]+sk)\s+media" + E, replace=r"\1a medier"),
         'Media is a plural: write "svenska medier", not "svensk media".',
         "Det har skrivits mycket i svensk media.",
         TT_ORDFORMER + '"Observera också att det inte heter svensk media, utan svenska medier, eller möjligen '
@@ -349,7 +416,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.massmedia_compound",
-        rx(W + r"massmedia[a-zåäö]{2,}"),
+        rx(W + r"massmedia([a-zåäö]{2,})", replace=r"massmedie\1"),
         'In a compound write "massmedie-": "massmedieforskning".',
         "Hon arbetar med massmediaforskning.",
         TT_VALJ + '"Vid sammansättning skrivs massmedie-, som i massmedieforskning."',
@@ -357,7 +424,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.ning",
-        rx(W + r"(?:dumping|jogging|kidnapping|mobbing)(?:en|ar|arna|s)?" + E),
+        rx(W + r"(dump|jogg|kidnapp|mobb)ing((?:en|ar|arna|s)?)" + E, replace=r"\1ning\2"),
         'Write "dumpning", "joggning", "kidnappning", "mobbning".',
         "Skolan måste stoppa all mobbing.",
         TT_ORDFORMER + '"Vi skriver dumpning, joggning, kidnappning, mobbning, tågurspårning."',
@@ -369,7 +436,8 @@ FEATURES = [
         # word that makes it a noun ("domstolens dom säger", "en dom säger")
         rx(
             W + r"(?<!s\s)(?<!\ben\s)(?<!\bdenna\s)dom(?=\s+(?:tycker|tyckte|tror|trodde|vet|visste|säger|sa|sade|vill|ville|känner|kände|"
-            r"bor|bodde|gillar|älskar|behöver|brukar|orkar|hoppas|tänker|tänkte|jobbar|pratar)" + E + r")"
+            r"bor|bodde|gillar|älskar|behöver|brukar|orkar|hoppas|tänker|tänkte|jobbar|pratar)" + E + r")",
+            replace="de",
         ),
         'Write "de" or "dem", not "dom".',
         "Dom tycker att det är fel.",
@@ -378,7 +446,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.ande_plural",
-        rx(W + COUNT + r"\s+(?:ordföranden|sökanden|svaranden|resanden)" + E),
+        rx(W + COUNT + r"\s+(?:ordföranden|sökanden|svaranden|resanden)" + E, replace=lambda m: m.group()[:-1]),
         'These take no plural ending: write "flera ordförande", "flera sökande".',
         "Det fanns tre sökanden till tjänsten.",
         TT_ORDFORMER + '"Ordförande, sökande, svarande, resande har i obestämd form pluralis inte någon '
@@ -387,7 +455,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.museum_accent",
-        rx(W + r"(?:mus|jubil)é(?:um|et|ets|er|erna|ernas)" + E),
+        rx(W + r"(?:mus|jubil)é(?:um|et|ets|er|erna|ernas)" + E, replace=lambda m: m.group().replace("é", "e")),
         'No accent: write "museet", "museer", "jubileet", "jubileer".',
         "Vi besökte muséet i går.",
         TT_ORDFORMER + '"Ord som museum och jubileum skrivs utan accent i sin grundform och har därför heller '
@@ -396,7 +464,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.kafe_accent",
-        rx(W + r"kafe(?:et|ets|er|erna|ernas)" + E),
+        rx(W + r"(kaf)e(et|ets|er|erna|ernas)" + E, replace=r"\1é\2"),
         'Keep the accent: write "kaféet", "kaféer".',
         "Vi satt på kafeet hela dagen.",
         TT_ORDFORMER + '"Ett ord som kafé behåller sin accent i såväl bestämd form som i pluralis: kaféet, kaféer."',
@@ -413,7 +481,10 @@ FEATURES = [
     Feature(
         "sv.tt.synvinkel",
         # only the compounds: "ur en punkt" and "från en annan vinkel" can be literal
-        rx(W + r"(?:från\s+(?:\w+\s+){0,2}synvinkel\w*|ur\s+(?:\w+\s+){0,2}ståndpunkt\w*)" + E),
+        rx(
+            W + r"(?:från(\s+(?:\w+\s+){0,2}synvinkel\w*)|ur(\s+(?:\w+\s+){0,2}ståndpunkt\w*))" + E,
+            replace=lambda m: "ur" + m.group(1) if m.group(1) else "från" + m.group(2),
+        ),
         'Write "ur en synvinkel" and "från en ståndpunkt".',
         "Från en ekonomisk synvinkel är det rimligt.",
         TT_ORDFORMER + '"Notera att det heter ur en (syn)vinkel och från en (stånd)punkt."',
@@ -422,7 +493,7 @@ FEATURES = [
     # ---------------------------------------------------------------- Allmänna skrivregler
     Feature(
         "sv.tt.skattereform",
-        rx(W + r"skattereform\w*"),
+        rx(W + r"skattereform\w*", replace=lambda m: SKATTEREFORM.get(m.group().lower())),
         'Write "skatteomläggning", not the loaded "skattereform", outside direct quotes.',
         "Regeringen presenterade en skattereform.",
         TT_ALLMANNA + '"Skriv till exempel inte skattereform utan skriv skatteomläggning om det inte rör sig '
@@ -431,7 +502,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.swear_abbrev",
-        rx(W + r"(?:f-n|j-la|j-lar|j-vlar|djeflar)" + E),
+        rx(W + r"(?:f-n|j-la|j-lar|j-vlar|djeflar)" + E, replace=lambda m: SWEAR[m.group().lower()]),
         'Write swear words out in quotes, "fan", "jävlar", or leave them out.',
         "Vad f-n håller ni på med?",
         TT_ALLMANNA + '"Svordomar kan förekomma i direktcitat i TT-texter och skrivs då ut: fan, jävlar – inga '
@@ -443,11 +514,8 @@ FEATURES = [
         "sv.tt.write_apart",
         # "i efterhand" (afterwards) is written together and stays fine
         rx(
-            W + r"(?:idag|igår|igång|ikapp|ikraft|ifred|ifråga|istånd|istället|isänder|alltfler|"
-            r"(?<!i\s)efterhand|framförallt|fördenskull|förövrigt|fördetta|nuförtiden|någotsånär|omintet|"
-            r"rentav|runtom|runtomkring|tillsist|tillsvidare|tillvara|tillgodo|tillfreds|tilldess|tillhands|"
-            r"tillkänna|tillmötes|tillpass|tillreds|tillsynes|tillspillo|tillväga|tillövers|underhand|"
-            r"undertiden|varsin|överhuvudtaget|överhövan|överlag|överstyr|överända)" + E
+            W + "(?:" + "|".join(APART).replace("efterhand", r"(?<!i\s)efterhand") + ")" + E,
+            replace=lambda m: APART[m.group().lower()],
         ),
         'Write these apart: "i dag", "i stället", "framför allt", "till sist", "över huvud taget".',
         "Idag kom han istället för henne.",
@@ -457,11 +525,13 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.write_together",
-        # only pairs that have no other reading: "allt för", "i fall", "i bland" left out
+        # only pairs that have no other reading: "allt för", "i fall", "i bland" left out;
+        # "dess värre" not after a comma, where it is "desto värre" ("ju längre, dess värre")
         rx(
-            W + r"(?:gent\s+emot|åter\s+igen|dess\s+värre|dess\s+förinnan|här\s+om\s+dagen|här\s+förleden|"
+            W + r"(?:gent\s+emot|åter\s+igen|(?<!, )dess\s+värre|dess\s+förinnan|här\s+om\s+dagen|här\s+förleden|"
             r"i\s+hjäl|i\s+håg|i\s+hop|i\s+sär|ingen\s+stans|någon\s+stans|var\s+stans|å\s+nyo|å\s+sido|"
-            r"för\s+visso|under\s+stundom|till\s+städes)" + E
+            r"för\s+visso|under\s+stundom|till\s+städes)" + E,
+            replace=lambda m: "".join(m.group().split()),
         ),
         'Write these together: "gentemot", "återigen", "dessvärre", "ihjäl", "någonstans".',
         "Han körde åter igen ihjäl sig nästan.",
@@ -472,7 +542,7 @@ FEATURES = [
     Feature(
         "sv.tt.letter_abbrev_caps",
         # mid-sentence only: "U-länderna" may open a sentence
-        rx(MID + r"[AIUPK]-(?:kass\w*|land\w*|länder\w*|piller\w*|plats\w*|märk\w*)", 0),
+        rx(MID + r"[AIUPK]-(?:kass\w*|land\w*|länder\w*|piller\w*|plats\w*|märk\w*)", 0, replace=small_first),
         'These are abbreviations and take lower case: "a-kassa", "i-land", "u-land", "p-plats".',
         "Hon fick ersättning från A-kassan.",
         TT_VERSALER + '"Skilj mellan kategoribeteckningar (versal begynnelsebokstav) och förkortningar (gemen)."',
@@ -480,7 +550,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.ubat",
-        rx(W + r"(?:u-båt\w*|k-pist\w*)"),
+        rx(W + r"(?:u-båt\w*|k-pist\w*)", replace=lambda m: m.group().replace("-", "").lower()),
         'Write "ubåt" and "kpist" without a hyphen.',
         "En rysk U-båt sågs i skärgården.",
         TT_VERSALER + '"(ubåt och kpist skrivs dock utan bindestreck)"',
@@ -488,7 +558,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.government_caps",
-        rx(MID + r"(?:[A-ZÅÄÖ][a-zåäö]+(?:departementet|utskottet)|Regeringen|Riksdagen)s?(?![\w-])", 0),
+        rx(MID + r"(?:[A-ZÅÄÖ][a-zåäö]+(?:departementet|utskottet)|Regeringen|Riksdagen)s?(?![\w-])", 0, replace=small_first),
         'Departments, the government and the parliament take lower case: "finansdepartementet", "riksdagen".',
         "Beslutet fattades av Finansdepartementet och Riksdagen.",
         TT_VERSALER + '"Departementen skrivs med liten begynnelsebokstav eftersom de är både namn och benämningar." '
@@ -501,6 +571,7 @@ FEATURES = [
             W + r"(?:iPhone|iPad|iPod|iMac|iTunes|iCloud|eBay|SpaceX|GöteborgsOperan|AstraZeneca|YouTube|"
             r"PayPal|PlayStation|LinkedIn|WhatsApp|TikTok|OpenAI)(?!\w)",
             0,
+            replace=lambda m: NORMALISED.get(m.group()),
         ),
         'Normalise names with a capital inside: "Iphone", "Youtube", "Space X", "Astra Zeneca".',
         "Hon köpte en ny iPhone i går.",
@@ -517,6 +588,7 @@ FEATURES = [
             MID + r"(?:President|Statsminister|Premiärminister|Utrikesminister|Finansminister|Direktör|Påven)"
             r"\s+[A-ZÅÄÖ]",
             0,
+            replace=small_first,
         ),
         'Titles take lower case: "president Obama", "drottning Silvia".',
         "Mötet leddes av President Obama.",
@@ -526,7 +598,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.von_caps",
-        rx(W + r"(?:Von|Af)\s+[A-ZÅÄÖ]", 0),
+        rx(W + r"(?:Von|Af)\s+[A-ZÅÄÖ]", 0, replace=small_first),
         '"von" and "af" take lower case, even first in a sentence: "von Sydow".',
         "Von Sydow spelade huvudrollen.",
         TT_NAMN + '"Notera att af, de, von har gemen begynnelsebokstav även när de inleder en ny mening efter punkt."',
@@ -535,7 +607,11 @@ FEATURES = [
     # ---------------------------------------------------------------- Välj rätt ord
     Feature(
         "sv.tt.hissa_halv_stang",
-        rx(W + r"hissa(?:r|de|s|t|des)?\s+(?:\w+\s+)?flagg\w*\s+på\s+halv\s+stång" + E),
+        rx(
+            W + r"hissa((?:r|de|s|t|des)?)(\s+(?:\w+\s+)?flagg\w*\s+på\s+halv\s+stång)" + E,
+            replace=lambda m: {"": "sänka", "r": "sänker", "de": "sänkte", "s": "sänks", "t": "sänkt",
+                               "des": "sänktes"}[m.group(1).lower()] + m.group(2),
+        ),
         'Write "sänka flaggan på halv stång".',
         "Man hissade flaggan på halv stång.",
         TT_VALJ + '"hissa flaggan på halv stångsänka flaggan på halv stång"',
@@ -543,7 +619,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.i_storre_grad",
-        rx(W + r"i\s+större\s+grad" + E),
+        rx(W + r"i\s+större\s+grad" + E, replace="i högre grad"),
         'Write "i högre grad".',
         "Kvinnor drabbas i större grad.",
         TT_VALJ + '"i större gradi högre grad"',
@@ -551,7 +627,10 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.stangda_dorrar",
-        rx(W + r"(?:inför\s+stängda|lyckta)\s+dörrar" + E),
+        rx(
+            W + r"(?:(inför\s+)?lyckta|(inför\s+)stängda)\s+dörrar" + E,
+            replace=lambda m: ("bakom " if m.group(1) or m.group(2) else "") + "stängda dörrar",
+        ),
         'Write "bakom stängda dörrar" or "inom stängda dörrar".',
         "Förhandlingen hölls inför lyckta dörrar.",
         TT_VALJ + '"inför lyckta/ stängda dörrarinom (bakom) stängda dörrar" '
@@ -564,7 +643,8 @@ FEATURES = [
         # "ju mer X och ju större Y, desto ..." is right, so the second may not follow "och"
         rx(
             W + r"ju\s+(?:\w+(?:are|re)|mer|fler|förr)\b[^.!?;]{0,80}?(?<!\boch)\s+ju\s+(?:\w+(?:are|re)|mer|fler|förr)"
-            + E
+            + E,
+            replace=lambda m: re.sub(r"ju(\s+\S+)$", r"desto\1", m.group()),
         ),
         'Write "ju ... desto": "ju snabbare, desto bättre".',
         "Ju snabbare, ju bättre.",
@@ -573,7 +653,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.omstandig",
-        rx(W + r"omständig(?:t|a)?" + E),
+        rx(W + r"omständig((?:t|a)?)" + E, replace=r"omständlig\1"),
         'Write "omständlig", not "omständig".',
         "Det var en omständig process.",
         TT_VALJ + '"omständigomständlig"',
@@ -589,7 +669,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.plastkirurg",
-        rx(W + r"plastkirurg\w*"),
+        rx(W + r"(plast)(kirurg\w*)", replace=r"\1ik\2"),
         'Write "plastikkirurg".',
         "Hon är plastkirurg i Lund.",
         TT_VALJ + '"plastkirurgplastikkirurg"',
@@ -598,7 +678,7 @@ FEATURES = [
     Feature(
         "sv.tt.pa_grund_av_skal",
         # any "-skäl" after "på grund av" doubles the cause, as "åldersskäl" does
-        rx(W + r"på\s+grund\s+av\s+[a-zåäö]+skäl" + E),
+        rx(W + r"på\s+grund\s+(av\s+[a-zåäö]+skäl)" + E, replace=r"\1"),
         'Write "av åldersskäl", not "på grund av åldersskäl".',
         "Han avgick på grund av åldersskäl.",
         TT_VALJ + '"på grund av åldersskälav åldersskäl"',
@@ -606,7 +686,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.starta_upp",
-        rx(W + r"start(?:a|ar|ade|at|as|ades)\s+upp" + E),
+        rx(W + r"(start(?:a|ar|ade|at|as|ades))\s+upp" + E, replace=r"\1"),
         'Write "starta", "börja" or "inleda", without "upp".',
         "Bolaget startade upp en ny fabrik.",
         TT_VALJ + '"starta uppstarta, börja, inleda"',
@@ -614,7 +694,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.standsratt",
-        rx(W + r"ståndsrätt\w*"),
+        rx(W + r"(stånd)s(rätt\w*)", replace=r"\1\2"),
         'Write "ståndrätt".',
         "Han dömdes av en ståndsrätt.",
         TT_VALJ + '"ståndsrättståndrätt"',
@@ -622,7 +702,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.oppenhjartlig",
-        rx(W + r"öppenhjärtlig\w*"),
+        rx(W + r"(öppenhjärt)l(ig\w*)", replace=r"\1\2"),
         'Write "öppenhjärtig".',
         "Det blev en öppenhjärtlig intervju.",
         TT_VALJ + '"öppenhjärtligöppenhjärtig"',
@@ -630,7 +710,7 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.datan",
-        rx(W + r"fel\s+på\s+datan" + E),
+        rx(W + r"fel\s+på\s+datan" + E),  # the computer or the data? Only the writer knows.
         'Write "fel på datorn" or "fel på datat".',
         "Det är fel på datan igen.",
         TT_VALJ + '"det är fel på datandet är fel på datorn (eller datat)"',
@@ -639,7 +719,7 @@ FEATURES = [
     Feature(
         "sv.tt.tack_vare_bad",
         # only with a cause that is plainly bad; any other "tack vare" needs the sense
-        rx(W + r"tack\s+vare\s+(?:\w+\s+){0,2}(?:dålig\w*|missöde\w*)" + E),
+        rx(W + r"tack\s+vare(\s+(?:\w+\s+){0,2}(?:dålig\w*|missöde\w*))" + E, replace=r"på grund av\1"),
         'Use "tack vare" only for what one can be thankful for; else write "på grund av".',
         "Tack vare den dåliga sikten kom han undan.",
         TT_VALJ + '"Skriv inte: Tack vare den dåliga sikten fick gärningsmannen ett försprång."',
@@ -647,7 +727,10 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.omkom_efter",
-        rx(W + r"omkom(?:mer|mit)?\s+efter\s+(?:\w+\s+){0,2}\w*olyck\w*"),
+        rx(
+            W + r"omkom((?:mer|mit)?)(\s+efter\s+(?:\w+\s+){0,2}\w*olyck\w*)",
+            replace=lambda m: {"": "avled", "mer": "avlider", "mit": "avlidit"}[m.group(1).lower()] + m.group(2),
+        ),
         'Write "avled efter"; "omkomma" is only for death at the time of the accident.',
         "Mannen omkom efter olyckan på sjukhuset.",
         TT_VALJ + '"Skriv inte att någon ”omkom efter” en olycka."',
@@ -680,13 +763,15 @@ FEATURES = [
         "Gruppen tog på sig ansvaret för attentatet.",
         TT_VALJ + '"Undvik uttrycket ta på sig ansvaret för ett attentat eftersom ordet ansvar kan uppfattas positivt."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.tilltalad",
         # only as the legal noun: "tilltalad av en främling" and "de tilltalade honom" are the verb
         rx(
-            W + r"(?:den|de|två|tre|båda|flera)\s+tilltalade" + E
-            + r"(?!\s+(?:mig|dig|honom|henne|oss|er|dem|varandra|inte)\b)"
+            W + r"((?:den|de|två|tre|båda|flera)\s+)tilltalade" + E
+            + r"(?!\s+(?:mig|dig|honom|henne|oss|er|dem|varandra|inte)\b)",
+            replace=r"\1åtalade",
         ),
         'Write "den åtalade", not "den tilltalade".',
         "Den tilltalade nekade till brott.",
@@ -701,6 +786,7 @@ FEATURES = [
         TT_VALJ + '"Friställa är en icke vedertagen förskönande omskrivning för att säga upp." '
         '"Den bör inte användas."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.sparken",
@@ -710,22 +796,25 @@ FEATURES = [
         TT_VALJ + '"Sparka, att få sparken, sparkas, sparka folk är uttryck som blivit schabloner med '
         'oprecist innehåll." "Bör undvikas."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.menade_han",
         # after a comma and before a stop, where it stands for "sade"; "Vad menade han?" is fine
-        rx(r",\s*menade\s+(?:han|hon|de|hen)(?=\s*[.!?,])"),
+        rx(r"(,\s*)menade(\s+(?:han|hon|de|hen))(?=\s*[.!?,])", replace=r"\1sade\2"),
         'Write "sade han", not "menade han", for what someone said.',
         "Det här är svårt, menade han.",
         TT_VALJ + '"Undvik verbet mena som synonym till säga." "Inte: Det här är svårt, menade han."',
         fault=True,
+        tags=("advice",),
     ),
     Feature(
         "sv.tt.tungt_bevapnad",
         # only of robbers and police; a heavily armed army is right
         rx(
             W + r"(?:tungt\s+beväpna\w*\s+(?:rånare|polis|gärningsm)\w*|"
-            r"(?:rånar|polis|gärningsm)\w*\s+(?:var|är)\s+tungt\s+beväpna\w*)"
+            r"(?:rånar|polis|gärningsm)\w*\s+(?:var|är)\s+tungt\s+beväpna\w*)",
+            replace=lambda m: re.sub(r"(?i)tungt", "kraftigt", m.group()),
         ),
         'Write "kraftigt beväpnad" of robbers and police; "tungt beväpnad" is a military term.',
         "Två tungt beväpnade rånare tog sig in.",
@@ -734,7 +823,10 @@ FEATURES = [
     ),
     Feature(
         "sv.tt.forvantas_dod",
-        rx(W + r"(?:döds\w+|antalet\s+(?:döda|dödsoffer|omkomna|skadade))(?:\s+\w+){0,3}?\s+förväntas" + E),
+        rx(
+            W + r"((?:döds\w+|antalet\s+(?:döda|dödsoffer|omkomna|skadade))(?:\s+\w+){0,3}?\s+)förväntas" + E,
+            replace=r"\1väntas",
+        ),
         'Write "väntas" for what nobody hopes for: "dödssiffran väntas stiga".',
         "Dödssiffran efter skalvet förväntas stiga.",
         TT_VALJ + '"Skriv således inte: Dödssiffran efter skalvet förväntas stiga."',
