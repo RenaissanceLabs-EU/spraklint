@@ -1,0 +1,494 @@
+[
+  {
+    "name": "sv.sr.eftersom_att",
+    "book": "sr",
+    "pattern": "(?<![\\w-])eftersom\\s+att(?=\\s+(?:jag|du|han|hon|hen|vi|ni|de|det|den|detta|denna|dessa|man|alla|många|någon|något|några|ingen|inget|inga|en|ett|min|din|vår|er|hans|hennes|deras|dess|sin)\\b)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "eftersom",
+    "why": "Write \"eftersom\", without \"att\".",
+    "example": "Jag stannar hemma eftersom att jag är sjuk.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/28971, read 2026-12-04): \"Generellt rekommenderar vi eftersom (utan att) i både tal och skrift.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.medans",
+    "book": "sr",
+    "pattern": "(?<![\\w-])(?:medans|förräns|förrens|förrns)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "prefix_branch",
+      "chars": "mM",
+      "then": "medan",
+      "else": "förrän"
+    },
+    "why": "Write \"medan\" and \"förrän\"; \"medans\" and \"förräns\" are spoken forms.",
+    "example": "Hon läste medans han sov.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/22857, read 2026-12-04): \"I skriftspråk rekommenderar vi formerna medan och förrän.\"",
+    "fault": true,
+    "tags": [
+      "advice",
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.sr.aven_fast",
+    "book": "sr",
+    "pattern": "(?:(?<![\\w-])även\\s+fast|(?:^|(?<=[,.!?]\\s))fast\\s+att)(?=\\s+(?:jag|du|han|hon|hen|vi|ni|de|det|den|detta|denna|dessa|man|alla|många|någon|något|några|ingen|inget|inga|en|ett|min|din|vår|er|hans|hennes|deras|dess|sin)\\b)",
+    "ignorecase": true,
+    "multiline": true,
+    "replace": {
+      "op": "prefix_branch",
+      "chars": "äÄ",
+      "then": "fastän",
+      "else": "trots att"
+    },
+    "why": "In formal writing write \"fastän\" or \"trots att\", not \"även fast\" or \"fast att\".",
+    "example": "Även fast det snöar går jag ut.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/24768, read 2026-12-04): \"I formellt skriftspråk rekommenderar vi alternativ som fast(än) eller trots att.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.kvalitet",
+    "book": "sr",
+    "pattern": "(?<![\\w-])kvalit[eé](n|ns|er|erna)?(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_group",
+      "group": 1,
+      "table": {
+        "n": "en",
+        "ns": "ens"
+      },
+      "lower": false,
+      "passthrough": true,
+      "template": "kvalitet{mapped}"
+    },
+    "why": "Write \"kvalitet\", not \"kvalité\".",
+    "example": "Det håller hög kvalité.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/21828, read 2026-12-04): \"Vi rekommenderar, i enlighet med SAOL, stavningen kvalitet.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.stog",
+    "book": "sr",
+    "pattern": "(?<![\\w-])stog(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "stod",
+    "why": "Write \"stod\"; \"stog\" is spoken.",
+    "example": "Han stog vid fönstret.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/22869, read 2026-12-04): \"I formell skrift rekommenderar vi stod.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.dax",
+    "book": "sr",
+    "pattern": "(?<![\\w-])dax(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "dags",
+    "why": "Write \"dags\", not \"dax\".",
+    "example": "Nu är det dax att gå.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/22860, read 2026-12-04): \"I standardsvenskan rekommenderar vi dags.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.i_stort_sett",
+    "book": "sr",
+    "pattern": "(?<![\\w-])i\\s+stort\\s+sätt(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "i stort sett",
+    "why": "Write \"i stort sett\", with e.",
+    "example": "Det är i stort sätt klart.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23409, read 2026-12-04): \"Stavningen med e är den som gäller, alltså i stort sett.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.i_sa_matto",
+    "book": "sr",
+    "pattern": "(?<![\\w-])i\\s+så\\s+motto(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "i så måtto",
+    "why": "Write \"i så måtto\" (in that respect); a \"motto\" is a slogan.",
+    "example": "Han har rätt i så motto att det kostar.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/30147, read 2026-12-04): \"Det heter i så måtto\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.rent_och_skart",
+    "book": "sr",
+    "pattern": "(?<![\\w-])(på\\s+)ren\\s+och\\s+skär(\\s+trots)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1rent och skärt\\2",
+    "why": "Write \"på rent och skärt trots\".",
+    "example": "Hon gjorde det på ren och skär trots.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23487, read 2026-12-04): \"Det heter på rent och skärt trots.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.anledningen_till_varfor",
+    "book": "sr",
+    "pattern": "(?<![\\w-])anledningen\\s+till\\s+varför(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Say the cause once: \"anledningen till att\" or \"varför\", not \"anledningen till varför\".",
+    "example": "Anledningen till varför vi kom var vädret.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/31377, read 2026-12-04): \"Liknande upprepningar är anledningen till varför och på grund av skäl.\" \"Den som däremot vill att språket ska präglas av klarhet och korthet kan försöka undvika dem.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.i_kapp_med",
+    "book": "sr",
+    "pattern": "(?<![\\w-])((?:komma|kommer|kom|kommit)\\s+i\\s?kapp)\\s+med(?![\\w-])(?!\\s+hjälp\\b)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1",
+    "why": "One \"kommer i kapp\" someone, without \"med\".",
+    "example": "Vi är på väg att komma i kapp med konkurrenterna.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/22059, read 2026-12-04): \"Uttrycket är att komma i kapp någon, utan med, så det bör heta vi är på väg att komma i kapp våra konkurrenter.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.weekday_caps",
+    "book": "sr",
+    "pattern": "(?:(?<=\\bi )|(?<=\\bI )|(?<=\\bpå )|(?<=\\bsedan )|(?<=\\bunder )|(?<=\\bfrån )|(?<=\\btill )|(?<=\\bföre )|(?<=\\befter )|(?<=\\bvarje )|(?<=\\bförra )|(?<=\\bnästa )|(?<=\\d ))(?:Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag)(?:en|ens|ar|arna|s)?(?![\\w-])(?![\\s-]+[A-ZÅÄÖ])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "Weekdays take lower case: \"måndag\", \"fredag\".",
+    "example": "Vi ses på Måndag.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23313, read 2026-12-04): \"I svenskan skrivs alla veckodagar med liten begynnelsebokstav.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.month_caps",
+    "book": "sr",
+    "pattern": "(?:(?<=\\bi )|(?<=\\bI )|(?<=\\bpå )|(?<=\\bsedan )|(?<=\\bunder )|(?<=\\bfrån )|(?<=\\btill )|(?<=\\bföre )|(?<=\\befter )|(?<=\\bvarje )|(?<=\\bförra )|(?<=\\bnästa )|(?<=\\d ))(?:Januari|Februari|April|Maj|Juni|Juli|Augusti|September|Oktober|November|December|(?<=\\d )Mars)(?![\\w-])(?![\\s-]+[A-ZÅÄÖ])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "Months take lower case: \"januari\", \"den 5 maj\".",
+    "example": "Han kom den 5 Maj.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23304, read 2026-12-04): \"Skriv januari. Alla månadsnamn skrivs med liten begynnelsebokstav i svenskan.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.greeting_caps",
+    "book": "sr",
+    "pattern": "(?<![\\w-])(?:[Gg]od\\s+Jul|[Gg]ott\\s+(?:Nytt\\s+[Åå]r|nytt\\s+År)|[Gg]lad\\s+(?:Påsk|Midsommar))(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower"
+    },
+    "why": "Greetings take lower case, but for a capital that opens a sentence: \"en god jul\", \"Glad påsk!\".",
+    "example": "Vi önskar er en God Jul.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23517, read 2026-12-04): \"Vill man vara helt korrekt skriver man: God jul och gott nytt år respektive Glad påsk.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.holiday_caps",
+    "book": "sr",
+    "pattern": "(?<=[a-zåäö,] )(?:Julafton|Juldagen|Nyårsafton|Nyårsdagen|Midsommarafton|Midsommardagen|Påskafton|Påskdagen|Nationaldagen|Trettondagsafton|Valborgsmässoafton|Långfredagen|Skärtorsdagen|Mors\\s+dag|Fars\\s+dag)(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "Holidays without a name in them take lower case: \"julafton\", \"nationaldagen\", \"mors dag\".",
+    "example": "Vi firar på Julafton som vanligt.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/25524, read 2026-12-04): \"Kalenderdagar som inte innehåller egennamn skrivs med liten bokstav på svenska: julafton, mors dag, fars dag och trettondagsafton.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.four_points",
+    "book": "sr",
+    "pattern": "(?<![.…])(?:\\.{4,5}|…\\.)(?![.…])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "prefix_branch",
+      "chars": "…",
+      "then": "…",
+      "else": "..."
+    },
+    "why": "Three points end a sentence alone: no fourth point.",
+    "example": "Det var då det....",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/30234, read 2026-12-04): \"Om tre punkter avslutar en mening, ska ingen ytterligare meningspunkt sättas ut.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.space_before_mark",
+    "book": "sr",
+    "pattern": "(\\w+)[ \\t]+([!?]+)(?=\\s|$|[\\\"”»)])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1\\2",
+    "why": "No space before \"!\" or \"?\".",
+    "example": "Vad fint här är !",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/30414, read 2026-12-04): \"Det ska inte vara något mellanrum före utropstecken, frågetecken eller punkt.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.double_comparison",
+    "book": "sr",
+    "pattern": "(?<![\\w-])(?:mest\\s+(\\w+aste|bästa|största|minsta|sämsta|värsta)|mer\\s+(roligare|viktigare|svårare|lättare|enklare|billigare|dyrare|vanligare|tydligare|effektivare|snabbare|starkare|säkrare|bättre|större|mindre|sämre|värre|högre|lägre|längre|yngre|äldre))(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "first_group",
+      "branches": [
+        [
+          1,
+          "{g}"
+        ],
+        [
+          2,
+          "{g}"
+        ]
+      ]
+    },
+    "why": "Compare once: \"galnaste\" or \"mest galna\", not \"mest galnaste\".",
+    "example": "Det var min mest galnaste stund.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/31374, read 2026-12-04): \"Vi rekommenderar att man endast komparerar med en form, antingen mer/mest eller -are/-ast\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.bade_men_ocksa",
+    "book": "sr",
+    "pattern": "(?<![\\w-])både\\s(?:(?!\\boch\\b)[^.!?;:]){1,80}?\\bmen\\s+(?:också|även)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "sub",
+      "pattern": ",?\\s+men\\s+(?:också|även)$",
+      "repl": " och"
+    },
+    "why": "\"Både\" goes with \"och\": \"både kallt och blött\", not \"både kallt men också blött\".",
+    "example": "Här är det både kallt men också blött.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/29421, read 2026-12-04): \"I formellt skriftspråk rekommenderar vi att låta både följas av och.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.ett_fakta",
+    "book": "sr",
+    "pattern": "(?<![\\w-])ett\\s+fakta(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "ett faktum",
+    "why": "\"Fakta\" is not one: write \"ett faktum\".",
+    "example": "Det är ett fakta att jorden är rund.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/26004, read 2026-12-04): \"Singularordet till fakta är faktum\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.chatt",
+    "book": "sr",
+    "pattern": "(?<![\\w-])chat(a|ar|ade|at|en|et|s)?(?![\\w-])(?!\\s+room|\\.\\w)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "chatt\\1",
+    "why": "Write \"chatt\" and \"chatta\", with two t.",
+    "example": "Vi ses i chaten.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23694, read 2026-12-04): \"Vi rekommenderar stavningen chatt.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.jackpott",
+    "book": "sr",
+    "pattern": "(?:(?:^|(?<=[.!?]\\s))J|(?<![\\w-])j)ackpot(en|ar|arna)?(?![\\w-])",
+    "ignorecase": false,
+    "multiline": true,
+    "replace": "jackpott\\1",
+    "why": "Write \"jackpott\", with two t.",
+    "example": "Han vann en jackpot på travet.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/27591, read 2026-12-04): \"Det ska vara jackpott.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.picknick",
+    "book": "sr",
+    "pattern": "(?:(?:^|(?<=[.!?]\\s))P|(?<![\\w-])p)icnic(en|ar|arna|s)?(?![\\w-])",
+    "ignorecase": false,
+    "multiline": true,
+    "replace": "picknick\\1",
+    "why": "Write \"picknick\", the Swedish spelling.",
+    "example": "Vi åt picnic i parken.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/25953, read 2026-12-04): \"Det stavas picknick på svenska.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.parentes",
+    "book": "sr",
+    "pattern": "(?<![\\w-])parantes(\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "parentes\\1",
+    "why": "Write \"parentes\", with e.",
+    "example": "Skriv det inom parantes.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/24060, read 2026-12-04): \"Det stavas parentes, trots att det ofta uttalas /parantes/.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.noggrann",
+    "book": "sr",
+    "pattern": "(?<![\\w-])nogrann(\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "noggrann\\1",
+    "why": "Write \"noggrann\", with two g: \"noga\" and \"grann\".",
+    "example": "Hon är mycket nogrann.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23292, read 2026-12-04): \"Det beror på att noggrann är en sammansättning bildad av orden noga och grann.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.konkurrent",
+    "book": "sr",
+    "pattern": "(?<![\\w-])konkurent(\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "konkurrent\\1",
+    "why": "Write \"konkurrent\", with two r.",
+    "example": "Bolaget köpte sin konkurent.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/27972, read 2026-12-04): \"Konkurrent skrivs med två r.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.forstas",
+    "book": "sr",
+    "pattern": "(?<![\\w-])förståss(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "förstås",
+    "why": "Write \"förstås\", with one s.",
+    "example": "Vi kommer förståss.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23724, read 2026-12-04): \"I standardsvenskan stavas det förstås, med ett s.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.handikapp",
+    "book": "sr",
+    "pattern": "(?<![\\w-])handicap((?:et|en|s)?)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "handikapp\\1",
+    "why": "Write \"handikapp\", the Swedish spelling.",
+    "example": "Hans handicap i golf är tolv.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/24849, read 2026-12-04): \"Vi rekommenderar stavningen handikapp.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.strax",
+    "book": "sr",
+    "pattern": "(?<![\\w-])straxt(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "strax",
+    "why": "Write \"strax\", not \"straxt\".",
+    "example": "Jag kommer straxt.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/29028, read 2026-12-04): \"I skrift rekommenderar vi formen strax som är korrekt i alla sammanhang.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.sr.tillbaka_compound",
+    "book": "sr",
+    "pattern": "(?<![\\w-])tillbaksa?(?=[a-zåäö]{3})",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "tillbaka",
+    "why": "In a compound write \"tillbaka-\": \"tillbakadragen\".",
+    "example": "Han är mycket tillbaksadragen.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/20811, read 2026-12-04): \"Som förled i sammansättningar används alltid tillbaka-: tillbakabildad, tillbakadragen, såväl i tal som i skrift.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.bredvid",
+    "book": "sr",
+    "pattern": "(?<![\\w-])brevid(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "bredvid",
+    "why": "Write \"bredvid\", of \"bred\" and \"vid\".",
+    "example": "Hon satt brevid mig.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/27069, read 2026-12-04): \"Det skrivs bredvid.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.sr.ocksa",
+    "book": "sr",
+    "pattern": "(?<![\\w-])oxå(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "också",
+    "why": "Write \"också\", not \"oxå\".",
+    "example": "Jag vill oxå följa med.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23529, read 2026-12-04): \"Den etablerade stavningen är också.\"",
+    "fault": true,
+    "tags": []
+  }
+]

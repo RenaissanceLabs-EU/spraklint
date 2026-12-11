@@ -1,0 +1,1478 @@
+[
+  {
+    "name": "sv.tt.percent",
+    "book": "tt",
+    "pattern": "(\\d+(?:,\\d+)?)\\s?%",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "template",
+      "template": "\\1 procent",
+      "unless_followed_by": "-"
+    },
+    "why": "Write out \"procent\" instead of the sign %.",
+    "example": "Priset steg 25 % i går.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"TT använder inte tecknet % och vanligen inte heller förkortningen proc utan skriver ut ordet procent.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.clock",
+    "book": "tt",
+    "pattern": "(?<![\\w-])((?:klockan|kl\\.?)\\s?(?:[01]?\\d|2[0-3])):([0-5]\\d)(?![\\d:])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1.\\2",
+    "why": "A clock time takes a point, not a colon: \"klockan 18.30\".",
+    "example": "Mötet börjar klockan 18:30.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Vi använder punkt för att skilja timmar och minuter åt\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.thousands",
+    "book": "tt",
+    "pattern": "(?<![\\d.,])[1-9]\\d{0,2}(?:\\.\\d{3})+(?!\\d|[.,]\\d)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "str_replace",
+      "old": ".",
+      "new": " "
+    },
+    "why": "Thousands are set apart by a space, not a point: \"1 609 000\".",
+    "example": "Det kom 1.000 personer.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Ingen punkt sätts ut för att markera tusental eller därutöver: 1 609 000.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.abbrev",
+    "book": "tt",
+    "pattern": "(?<![\\w/-])(?:(?:bl\\.\\s?a\\.?|bl\\sa|d\\.\\s?v\\.\\s?s\\.?|dvs\\.?|(?:m\\.\\s?fl|m\\sfl|etc|m\\.\\s?m|o\\.\\s?s\\.\\s?v|osv|o\\.\\s?d(?:yl)?)(?:\\.(?!\\s+[A-ZÅÄÖ]|\\s*$))?)(?!\\w)|ca\\.?(?=\\s\\d))",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "bla": "bland annat",
+        "mfl": "med flera",
+        "dvs": "det vill säga",
+        "etc": "etcetera",
+        "mm": "med mera",
+        "osv": "och så vidare",
+        "od": "och dylikt",
+        "odyl": "och dylikt",
+        "ca": "cirka",
+        "mkr": "miljoner kronor",
+        "mdr": "miljarder",
+        "milj": "miljoner",
+        "proc": "procent",
+        "kr": "kronor"
+      },
+      "lower": true,
+      "alpha_only": true
+    },
+    "why": "Write the expression out: \"bland annat\", \"cirka\", \"det vill säga\", \"och så vidare\".",
+    "example": "Det gäller bl.a. skatter, dvs. ca 50 kronor.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"I TT:s texter skriver vi ut uttrycken bland annat, bland andra, cirka, med flera, det vill säga, etcetera, med mera, och dylikt och så vidare.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.nr",
+    "book": "tt",
+    "pattern": "(?<![\\w-])nr\\.?\\s?(\\d+)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "nummer \\1",
+    "why": "Write \"nummer\" instead of the abbreviation \"nr\".",
+    "example": "Han bor i rum nr 28.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Notera att TT inte använder förkortningen nr.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.money_abbrev",
+    "book": "tt",
+    "pattern": "(\\d+(?:[ ,.]\\d+)*)\\s?(mkr|mdr|milj|proc|kr)(?!\\w)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_group",
+      "group": 2,
+      "table": {
+        "bla": "bland annat",
+        "mfl": "med flera",
+        "dvs": "det vill säga",
+        "etc": "etcetera",
+        "mm": "med mera",
+        "osv": "och så vidare",
+        "od": "och dylikt",
+        "odyl": "och dylikt",
+        "ca": "cirka",
+        "mkr": "miljoner kronor",
+        "mdr": "miljarder",
+        "milj": "miljoner",
+        "proc": "procent",
+        "kr": "kronor"
+      },
+      "lower": true,
+      "template": "{1} {mapped}",
+      "unless_group_eq": [
+        1,
+        "1"
+      ]
+    },
+    "why": "Write out \"miljoner\", \"miljarder\", \"procent\" and \"kronor\".",
+    "example": "Vinsten blev 3,6 mkr och priset 25 kr.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"TT använder inte förkortningarna mkr, mdr, milj, proc och kr.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.precise_tiden",
+    "book": "tt",
+    "pattern": "(?<![\\d.])((?:[01]?\\d|2[0-3])\\.[0-5]\\d)-tiden",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1",
+    "why": "A precise time takes no \"-tiden\": write \"vid 18.30\" or \"strax före klockan 19\".",
+    "example": "Larmet kom vid 18.30-tiden.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Skriv inte 18.30-tiden, eftersom slutledet ”-tiden” är ett vidare uttryck som mer lämpar sig för hela timmar.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.odd_tal",
+    "book": "tt",
+    "pattern": "(?<![\\w-])\\d*[1-9]-tal(?:et|s)?(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "\"-tal\" goes only with even tens: write \"ett 20-tal\", not \"ett 25-tal\".",
+    "example": "Det kom ett 25-tal personer.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Skriv: ett 20-tal, ett 30-tal, men inte 25-tal.\" \"Uttrycket -tal används vid jämna tiotal.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.tredjedels",
+    "book": "tt",
+    "pattern": "(?<![\\w-])två\\s+tredjedels(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "två tredjedelars",
+    "why": "Write \"två tredjedelars majoritet\", not \"två tredjedels\".",
+    "example": "Förslaget fick två tredjedels majoritet.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Det heter två tredjedelars majoritet, inte två tredjedels.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.i_tiotusentals",
+    "book": "tt",
+    "pattern": "(?<![\\w-])i\\s+(?:tio|hundra)?tusentals(?=\\s*(?:[.,;:!?)]|$))",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "strip_last",
+      "n": 1
+    },
+    "why": "Write \"i tiotusental\" or \"tiotusentals\", not \"i tiotusentals\".",
+    "example": "De demonstrerade i tiotusentals.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Det heter tiotusentals eller i tiotusental, men inte i tiotusentals.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.ngo",
+    "book": "tt",
+    "pattern": "(?<![\\w-])NGO(?![a-zåäöA-ZÅÄÖ])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"enskilda organisationer\" or \"icke-statliga organisationer\", not \"NGO\".",
+    "example": "Flera NGO:er kritiserade beslutet.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"TT använder inte förkortningarna NGO och MR.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.e_road_definite",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(E\\d{1,2}):an(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "\\1",
+    "why": "A European road takes no definite form: write \"E6\", not \"E6:an\".",
+    "example": "Olyckan skedde på E6:an i går.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Undvik bestämd form på Europavägar (skriv E6 och inte E6:an).\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.lower_words",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:TV|VD|DNA|SMS|UFO|PVC|VVS|CD|PC|ID|OB(?=-)|PR(?=-)|PET(?=-)|ROT(?=-))(?!\\w)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower"
+    },
+    "why": "These abbreviations have become words and are written in lower case: \"tv\", \"vd\", \"dna\", \"sms\".",
+    "example": "Bolagets VD syntes på TV:n.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"En del förkortningar har med tiden blivit självständiga ord i svenskan och dessa skriver vi gement: bh eller behå, cd, dna, epa-traktor, id-kort, laser, mc, ob-tillägg, pet-flaska, pc, pm, pr, pvc, radar, rot-avdrag, sms, tv, ufo, vd, vvs.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.lower_medical",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:ADHD|DAMP|AIDS|HIV|SARS|TBC|EHEC)(?!\\w|-[A-ZÅÄÖ])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower"
+    },
+    "why": "Write medical terms in lower case: \"adhd\", \"aids\", \"hiv\", \"sars\", \"tbc\".",
+    "example": "Hon fick diagnosen ADHD och han har HIV.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Samma sak gäller medicinska begrepp som adhd, damp, aids, hiv, sars, cp, ms, tbc och ehec.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.lower_tech",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:ADSL|DVD|GPS|GPRS|MMS|MP3|URL|VHS|DAB(?=-)|QR(?=-)|SIM(?=-))(?!\\w)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower"
+    },
+    "why": "Write technical terms in lower case: \"dvd\", \"gps\", \"mms\", \"qr-kod\", \"sim-kort\".",
+    "example": "Han köpte en DVD och ett nytt SIM-kort.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"I några fall är små bokstäver att föredra därför att besläktade ord brukar skrivas gement.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.lower_covid",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:COVID|(?<=[a-zåäö,] )Covid)(?![a-zA-Z])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower"
+    },
+    "why": "Write \"covid-19\" in lower case.",
+    "example": "Han insjuknade i COVID-19 i mars.",
+    "source": "TT-språket, Versalt eller gement (tt-spraket.tt.se/versaler-och-gemener, read 2026-12-04): \"Andra sjukdomar, tillstånd och smittoämnen som oftast betecknas med förkortningar skrivs med gemener: damp, covid-19 och adhd i enlighet med tbc, aids och hiv.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.word_abbrev_caps",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:NATO|IKEA|SIDA|JAS|SAAB|NASA|FIFA|UEFA|UNICEF|UNESCO|OPEC|SÄPO)(?::s)?(?![a-zA-ZåäöÅÄÖ])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "capitalize_nocolon"
+    },
+    "why": "An abbreviation said as a word takes one capital: \"Nato\", \"Ikea\", \"Sida\", \"Jas\".",
+    "example": "Sverige söker medlemskap i NATO.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Namnförkortningar på företag, organisationer och dylikt som uttalas som ord skrivs med versal begynnelsebokstav: Ikea, Aga, Jas, Nato, Sida.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.word_abbrev_colon",
+    "book": "tt",
+    "pattern": "(?<![\\w-])[A-ZÅÄÖ][a-zåäö]{2,}:s(?!\\w)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "str_replace",
+      "old": ":",
+      "new": ""
+    },
+    "why": "A name said as a word takes its genitive without a colon: \"Natos\", \"Sidas\".",
+    "example": "Det är Nato:s största övning.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Till förkortningar som uttalas som ord fogas genitivändelsen utan kolon: Natos, Sidas.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.mbl_verb",
+    "book": "tt",
+    "pattern": "(?<![\\w-])mbl:a((?:r|de|t|s)?)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "mbl-förhandla\\1",
+    "why": "Write \"mbl-förhandla\", not the verb \"mbl:a\".",
+    "example": "Facket vill mbl:a frågan.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Även ”att mbl:a” förekommer, men eftersom det kan vara svårare att uppfatta verbformen undviker vi den.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.skall",
+    "book": "tt",
+    "pattern": "(?:(?<=\\bjag\\s)|(?<=\\bdu\\s)|(?<=\\bhan\\s)|(?<=\\bhon\\s)|(?<=\\bvi\\s)|(?<=\\bni\\s)|(?<=\\bde\\s)|(?<=\\bman\\s)|(?<=\\bsom\\s)|(?<=\\bdet\\s)|(?<=\\bvad\\s)|(?<=\\bhur\\s))skall(?![\\w-])|(?<![\\w-])skall(?=\\s+(?:inte|ej|vi|jag|du|han|hon|ni|de|det|man|också|nu|ha|vara|bli|kunna|göra|ske|gälla|få|ta|ge)\\b)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "ska",
+    "why": "Write \"ska\", not \"skall\".",
+    "example": "Regeringen skall inte ändra lagen.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"TT använder formerna sade och ska.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.sa",
+    "book": "tt",
+    "pattern": "(?:(?:^|(?<=[.!?]\\s))Sa|(?<![\\w-])sa)(?![\\w-])",
+    "ignorecase": false,
+    "multiline": true,
+    "replace": "sade",
+    "why": "Write \"sade\", not \"sa\".",
+    "example": "Det är svårt, sa han.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"TT använder formerna sade och ska.\"",
+    "fault": true,
+    "tags": [
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.tt.fixed_particle_verb",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:(?:ut|mot)(?:ta|tar|tas|tog|togs|tagit|tagits)|påtog|påtogs|påtagit|påtagits|påtar?\\s+sig)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write the loose form: \"ta ut\", \"ta på sig\", \"ta emot\".",
+    "example": "Hon mottog priset i går.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Undvik osköna och tvetydiga former av typen utta, påta, motta.\" \"Skriv i stället ta ut, ta på, ta emot.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.plural_s",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:\\d[\\d\\s,]*(?:\\s(?:tusen|miljoner|miljarder))?|flera|många|några|alla|fler|färre|tusentals|hundratals|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv)\\s+(?:dollars|euros|oscars|containers|studios|videos)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_tail_word",
+      "table": {
+        "dollars": "dollar",
+        "euros": "euro",
+        "oscars": "Oscar",
+        "containers": "containrar",
+        "studios": "studior",
+        "videos": "videor"
+      },
+      "lower": true
+    },
+    "why": "No plural \"-s\": write \"flera dollar\", \"flera euro\", \"flera Oscar\", \"containrar\", \"videor\".",
+    "example": "Lånet var på 5 miljoner dollars.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Ändelsen s för att beteckna plural bör undvikas.\" \"alltså inte dollars, euros, Oscars.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.ett_massmedia",
+    "book": "tt",
+    "pattern": "(?<![\\w-])ett\\s+massmedia(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "ett massmedium",
+    "why": "Write \"ett massmedium\"; \"massmedia\" is a plural.",
+    "example": "Tv är ett massmedia.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Varianten massmedia kan accepteras men inte ett massmedia.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.singular_media",
+    "book": "tt",
+    "pattern": "(?<![\\w-])([a-zåäö]+sk)\\s+media(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1a medier",
+    "why": "Media is a plural: write \"svenska medier\", not \"svensk media\".",
+    "example": "Det har skrivits mycket i svensk media.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Observera också att det inte heter svensk media, utan svenska medier, eller möjligen svenska media, eftersom både medier och media är pluralformer.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.massmedia_compound",
+    "book": "tt",
+    "pattern": "(?<![\\w-])massmedia([a-zåäö]{2,})",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "massmedie\\1",
+    "why": "In a compound write \"massmedie-\": \"massmedieforskning\".",
+    "example": "Hon arbetar med massmediaforskning.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Vid sammansättning skrivs massmedie-, som i massmedieforskning.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.ning",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(dump|jogg|kidnapp|mobb)ing((?:en|ar|arna|s)?)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1ning\\2",
+    "why": "Write \"dumpning\", \"joggning\", \"kidnappning\", \"mobbning\".",
+    "example": "Skolan måste stoppa all mobbing.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Vi skriver dumpning, joggning, kidnappning, mobbning, tågurspårning.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.dom",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?<!s\\s)(?<!\\ben\\s)(?<!\\bdenna\\s)dom(?=\\s+(?:tycker|tyckte|tror|trodde|vet|visste|säger|sa|sade|vill|ville|känner|kände|bor|bodde|gillar|älskar|behöver|brukar|orkar|hoppas|tänker|tänkte|jobbar|pratar)(?![\\w-]))",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "de",
+    "why": "Write \"de\" or \"dem\", not \"dom\".",
+    "example": "Dom tycker att det är fel.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Vi skriver de och dem, inte dom.\"",
+    "fault": true,
+    "tags": [
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.tt.ande_plural",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:\\d[\\d\\s,]*(?:\\s(?:tusen|miljoner|miljarder))?|flera|många|några|alla|fler|färre|tusentals|hundratals|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv)\\s+(?:ordföranden|sökanden|svaranden|resanden)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "strip_last",
+      "n": 1
+    },
+    "why": "These take no plural ending: write \"flera ordförande\", \"flera sökande\".",
+    "example": "Det fanns tre sökanden till tjänsten.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Ordförande, sökande, svarande, resande har i obestämd form pluralis inte någon ändelse: en ordförande, flera ordförande.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.museum_accent",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:mus|jubil)é(?:um|et|ets|er|erna|ernas)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "str_replace",
+      "old": "é",
+      "new": "e"
+    },
+    "why": "No accent: write \"museet\", \"museer\", \"jubileet\", \"jubileer\".",
+    "example": "Vi besökte muséet i går.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Ord som museum och jubileum skrivs utan accent i sin grundform och har därför heller ingen accent i bestämd form eller i pluralis: museet, jubileer.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.kafe_accent",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(kaf)e(et|ets|er|erna|ernas)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1é\\2",
+    "why": "Keep the accent: write \"kaféet\", \"kaféer\".",
+    "example": "Vi satt på kafeet hela dagen.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Ett ord som kafé behåller sin accent i såväl bestämd form som i pluralis: kaféet, kaféer.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.double_negation",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:knappast\\s+(?:aldrig|inte|ingen|inget|inga|ingenting)|inte\\s+varken)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Use one negation only: \"knappast någonsin\", or \"varken ... eller\" without \"inte\".",
+    "example": "De bästa filmerna får vi knappast aldrig se.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"I nekande sats får endast en negation eller ett nekande adverb användas.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.synvinkel",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:från(\\s+(?:\\w+\\s+){0,2}synvinkel\\w*)|ur(\\s+(?:\\w+\\s+){0,2}ståndpunkt\\w*))(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "first_group",
+      "branches": [
+        [
+          1,
+          "ur{g}"
+        ],
+        [
+          2,
+          "från{g}"
+        ]
+      ]
+    },
+    "why": "Write \"ur en synvinkel\" and \"från en ståndpunkt\".",
+    "example": "Från en ekonomisk synvinkel är det rimligt.",
+    "source": "TT-språket, Ordformer (tt-spraket.tt.se/ordformer, read 2026-12-04): \"Notera att det heter ur en (syn)vinkel och från en (stånd)punkt.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.skattereform",
+    "book": "tt",
+    "pattern": "(?<![\\w-])skattereform\\w*",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "skattereform": "skatteomläggning",
+        "skattereformen": "skatteomläggningen",
+        "skattereformer": "skatteomläggningar",
+        "skattereformerna": "skatteomläggningarna"
+      },
+      "lower": true,
+      "allow_missing": true
+    },
+    "why": "Write \"skatteomläggning\", not the loaded \"skattereform\", outside direct quotes.",
+    "example": "Regeringen presenterade en skattereform.",
+    "source": "TT-språket, Allmänna skrivregler (tt-spraket.tt.se/allmanna-skrivregler, read 2026-12-04): \"Skriv till exempel inte skattereform utan skriv skatteomläggning om det inte rör sig om ett direkt citat.\"",
+    "fault": true,
+    "tags": [
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.tt.swear_abbrev",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:f-n|j-la|j-lar|j-vlar|djeflar)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "f-n": "fan",
+        "j-la": "jävla",
+        "j-lar": "jävlar",
+        "j-vlar": "jävlar",
+        "djeflar": "jävlar"
+      },
+      "lower": true
+    },
+    "why": "Write swear words out in quotes, \"fan\", \"jävlar\", or leave them out.",
+    "example": "Vad f-n håller ni på med?",
+    "source": "TT-språket, Allmänna skrivregler (tt-spraket.tt.se/allmanna-skrivregler, read 2026-12-04): \"Svordomar kan förekomma i direktcitat i TT-texter och skrivs då ut: fan, jävlar – inga förkortningar som f-n eller påhittigheter som djeflar eller liknande.\"",
+    "fault": true,
+    "tags": [
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.tt.write_apart",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:idag|igår|igång|ikapp|ikraft|ifred|ifråga|istånd|istället|isänder|alltfler|(?<!i\\s)efterhand|framförallt|fördenskull|förövrigt|fördetta|nuförtiden|någotsånär|omintet|rentav|runtomkring|runtom|tillsist|tillsvidare|tillvara|tillgodo|tillfreds|tilldess|tillhands|tillkänna|tillmötes|tillpass|tillreds|tillsynes|tillspillo|tillväga|tillövers|underhand|undertiden|varsin|överhuvudtaget|överhövan|överlag|överstyr|överända)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "idag": "i dag",
+        "igår": "i går",
+        "igång": "i gång",
+        "ikapp": "i kapp",
+        "ikraft": "i kraft",
+        "ifred": "i fred",
+        "ifråga": "i fråga",
+        "istånd": "i stånd",
+        "istället": "i stället",
+        "isänder": "i sänder",
+        "alltfler": "allt fler",
+        "efterhand": "efter hand",
+        "framförallt": "framför allt",
+        "fördenskull": "för den skull",
+        "förövrigt": "för övrigt",
+        "fördetta": "före detta",
+        "nuförtiden": "nu för tiden",
+        "någotsånär": "något så när",
+        "omintet": "om intet",
+        "rentav": "rent av",
+        "runtomkring": "runt omkring",
+        "runtom": "runt om",
+        "tillsist": "till sist",
+        "tillsvidare": "tills vidare",
+        "tillvara": "till vara",
+        "tillgodo": "till godo",
+        "tillfreds": "till freds",
+        "tilldess": "till dess",
+        "tillhands": "till hands",
+        "tillkänna": "till känna",
+        "tillmötes": "till mötes",
+        "tillpass": "till pass",
+        "tillreds": "till reds",
+        "tillsynes": "till synes",
+        "tillspillo": "till spillo",
+        "tillväga": "till väga",
+        "tillövers": "till övers",
+        "underhand": "under hand",
+        "undertiden": "under tiden",
+        "varsin": "var sin",
+        "överhuvudtaget": "över huvud taget",
+        "överhövan": "över hövan",
+        "överlag": "över lag",
+        "överstyr": "över styr",
+        "överända": "över ända"
+      },
+      "lower": true
+    },
+    "why": "Write these apart: \"i dag\", \"i stället\", \"framför allt\", \"till sist\", \"över huvud taget\".",
+    "example": "Idag kom han istället för henne.",
+    "source": "TT-språket, Sammanskrivning och särskrivning (tt-spraket.tt.se/sammanskrivning-och-sarskrivning, read 2026-12-04): \"Skriv ihop:Skriv isär:\" \"i dag, i fred, i fråga (om), i gång, i går, i kapp, i kraft, i land, i sänder, i stånd, i stället (för)\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.write_together",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:gent\\s+emot|åter\\s+igen|(?<!, )dess\\s+värre|dess\\s+förinnan|här\\s+om\\s+dagen|här\\s+förleden|i\\s+hjäl|i\\s+håg|i\\s+hop|i\\s+sär|ingen\\s+stans|någon\\s+stans|var\\s+stans|å\\s+nyo|å\\s+sido|för\\s+visso|under\\s+stundom|till\\s+städes)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "remove_spaces"
+    },
+    "why": "Write these together: \"gentemot\", \"återigen\", \"dessvärre\", \"ihjäl\", \"någonstans\".",
+    "example": "Han körde åter igen ihjäl sig nästan.",
+    "source": "TT-språket, Sammanskrivning och särskrivning (tt-spraket.tt.se/sammanskrivning-och-sarskrivning, read 2026-12-04): \"Skriv ihop:Skriv isär:\" \"härförleden, häromdagen, härvidlag\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.letter_abbrev_caps",
+    "book": "tt",
+    "pattern": "(?<=[a-zåäö,] )[AIUPK]-(?:kass\\w*|land\\w*|länder\\w*|piller\\w*|plats\\w*|märk\\w*)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "These are abbreviations and take lower case: \"a-kassa\", \"i-land\", \"u-land\", \"p-plats\".",
+    "example": "Hon fick ersättning från A-kassan.",
+    "source": "TT-språket, Versalt eller gement (tt-spraket.tt.se/versaler-och-gemener, read 2026-12-04): \"Skilj mellan kategoribeteckningar (versal begynnelsebokstav) och förkortningar (gemen).\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.ubat",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:u-båt\\w*|k-pist\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "str_replace",
+      "old": "-",
+      "new": "",
+      "lower": true
+    },
+    "why": "Write \"ubåt\" and \"kpist\" without a hyphen.",
+    "example": "En rysk U-båt sågs i skärgården.",
+    "source": "TT-språket, Versalt eller gement (tt-spraket.tt.se/versaler-och-gemener, read 2026-12-04): \"(ubåt och kpist skrivs dock utan bindestreck)\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.government_caps",
+    "book": "tt",
+    "pattern": "(?<=[a-zåäö,] )(?:[A-ZÅÄÖ][a-zåäö]+(?:departementet|utskottet)|Regeringen|Riksdagen)s?(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "Departments, the government and the parliament take lower case: \"finansdepartementet\", \"riksdagen\".",
+    "example": "Beslutet fattades av Finansdepartementet och Riksdagen.",
+    "source": "TT-språket, Versalt eller gement (tt-spraket.tt.se/versaler-och-gemener, read 2026-12-04): \"Departementen skrivs med liten begynnelsebokstav eftersom de är både namn och benämningar.\" \"Regeringen, riksdagen, riksdagens utskott och institutioner skrivs med liten bokstav.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.intercaps",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:iPhone|iPad|iPod|iMac|iTunes|iCloud|eBay|SpaceX|GöteborgsOperan|AstraZeneca|YouTube|PayPal|PlayStation|LinkedIn|WhatsApp|TikTok|OpenAI)(?!\\w)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "iPhone": "Iphone",
+        "GöteborgsOperan": "Göteborgsoperan",
+        "SpaceX": "Space X",
+        "AstraZeneca": "Astra Zeneca"
+      },
+      "lower": false,
+      "allow_missing": true
+    },
+    "why": "Normalise names with a capital inside: \"Iphone\", \"Youtube\", \"Space X\", \"Astra Zeneca\".",
+    "example": "Hon köpte en ny iPhone i går.",
+    "source": "TT-språket, Versalt eller gement (tt-spraket.tt.se/versaler-och-gemener, read 2026-12-04): \"Namn med exempelvis en versal mitt i ordet avviker från svenska skriftnormer och normaliseras därför i TT-texter.\" \"Produktnamn med avvikande stavning normaliseras av TT i löpande text.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.title_caps",
+    "book": "tt",
+    "pattern": "(?<=[a-zåäö,] )(?:President|Statsminister|Premiärminister|Utrikesminister|Finansminister|Direktör|Påven)\\s+[A-ZÅÄÖ]",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "Titles take lower case: \"president Obama\", \"drottning Silvia\".",
+    "example": "Mötet leddes av President Obama.",
+    "source": "TT-språket, Namn och titlar (tt-spraket.tt.se/namn-och-titlar, read 2026-12-04): \"TT skriver titlar med gemen begynnelsebokstav: direktör Vestberg, utrikesminister Bildt, teaterchef Ekman, lord Nelson, president Obama.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.von_caps",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:Von|Af)\\s+[A-ZÅÄÖ]",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower_first"
+    },
+    "why": "\"von\" and \"af\" take lower case, even first in a sentence: \"von Sydow\".",
+    "example": "Von Sydow spelade huvudrollen.",
+    "source": "TT-språket, Namn och titlar (tt-spraket.tt.se/namn-och-titlar, read 2026-12-04): \"Notera att af, de, von har gemen begynnelsebokstav även när de inleder en ny mening efter punkt.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.hissa_halv_stang",
+    "book": "tt",
+    "pattern": "(?<![\\w-])hissa((?:r|de|s|t|des)?)(\\s+(?:\\w+\\s+)?flagg\\w*\\s+på\\s+halv\\s+stång)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_group",
+      "group": 1,
+      "table": {
+        "": "sänka",
+        "r": "sänker",
+        "de": "sänkte",
+        "s": "sänks",
+        "t": "sänkt",
+        "des": "sänktes"
+      },
+      "lower": true,
+      "template": "{mapped}{2}"
+    },
+    "why": "Write \"sänka flaggan på halv stång\".",
+    "example": "Man hissade flaggan på halv stång.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"hissa flaggan på halv stångsänka flaggan på halv stång\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.i_storre_grad",
+    "book": "tt",
+    "pattern": "(?<![\\w-])i\\s+större\\s+grad(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "i högre grad",
+    "why": "Write \"i högre grad\".",
+    "example": "Kvinnor drabbas i större grad.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"i större gradi högre grad\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.stangda_dorrar",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:(inför\\s+)?lyckta|(inför\\s+)stängda)\\s+dörrar(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "if_any_group",
+      "groups": [
+        1,
+        2
+      ],
+      "then": "bakom stängda dörrar",
+      "else": "stängda dörrar"
+    },
+    "why": "Write \"bakom stängda dörrar\" or \"inom stängda dörrar\".",
+    "example": "Förhandlingen hölls inför lyckta dörrar.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"inför lyckta/ stängda dörrarinom (bakom) stängda dörrar\" \"TT skriver i stället bakom eller inom stängda dörrar.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.ju_ju",
+    "book": "tt",
+    "pattern": "(?<![\\w-])ju\\s+(?:\\w+(?:are|re)|mer|fler|förr)\\b[^.!?;]{0,80}?(?<!\\boch)\\s+ju\\s+(?:\\w+(?:are|re)|mer|fler|förr)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "sub",
+      "pattern": "ju(\\s+\\S+)$",
+      "repl": "desto\\1"
+    },
+    "why": "Write \"ju ... desto\": \"ju snabbare, desto bättre\".",
+    "example": "Ju snabbare, ju bättre.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"TT skriver dock av hävd ju – desto: ju finare du är, desto (dess) bättre tas du emot.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.omstandig",
+    "book": "tt",
+    "pattern": "(?<![\\w-])omständig((?:t|a)?)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "omständlig\\1",
+    "why": "Write \"omständlig\", not \"omständig\".",
+    "example": "Det var en omständig process.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"omständigomständlig\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.orsaken_berodde",
+    "book": "tt",
+    "pattern": "(?<![\\w-])orsaken\\s+till\\s+(?:\\w+\\s+){1,4}?berodde\\s+på(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"olyckan berodde på\" or \"orsaken till olyckan var\".",
+    "example": "Orsaken till olyckan berodde på halka.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"orsaken till olyckan berodde på…olyckan berodde på \"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.plastkirurg",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(plast)(kirurg\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1ik\\2",
+    "why": "Write \"plastikkirurg\".",
+    "example": "Hon är plastkirurg i Lund.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"plastkirurgplastikkirurg\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.pa_grund_av_skal",
+    "book": "tt",
+    "pattern": "(?<![\\w-])på\\s+grund\\s+(av\\s+[a-zåäö]+skäl)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1",
+    "why": "Write \"av åldersskäl\", not \"på grund av åldersskäl\".",
+    "example": "Han avgick på grund av åldersskäl.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"på grund av åldersskälav åldersskäl\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.starta_upp",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(start(?:a|ar|ade|at|as|ades))\\s+upp(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1",
+    "why": "Write \"starta\", \"börja\" or \"inleda\", without \"upp\".",
+    "example": "Bolaget startade upp en ny fabrik.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"starta uppstarta, börja, inleda\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.standsratt",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(stånd)s(rätt\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1\\2",
+    "why": "Write \"ståndrätt\".",
+    "example": "Han dömdes av en ståndsrätt.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"ståndsrättståndrätt\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.oppenhjartlig",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(öppenhjärt)l(ig\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1\\2",
+    "why": "Write \"öppenhjärtig\".",
+    "example": "Det blev en öppenhjärtlig intervju.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"öppenhjärtligöppenhjärtig\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.datan",
+    "book": "tt",
+    "pattern": "(?<![\\w-])fel\\s+på\\s+datan(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"fel på datorn\" or \"fel på datat\".",
+    "example": "Det är fel på datan igen.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"det är fel på datandet är fel på datorn (eller datat)\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.tack_vare_bad",
+    "book": "tt",
+    "pattern": "(?<![\\w-])tack\\s+vare(\\s+(?:\\w+\\s+){0,2}(?:dålig\\w*|missöde\\w*))(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "på grund av\\1",
+    "why": "Use \"tack vare\" only for what one can be thankful for; else write \"på grund av\".",
+    "example": "Tack vare den dåliga sikten kom han undan.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Skriv inte: Tack vare den dåliga sikten fick gärningsmannen ett försprång.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.omkom_efter",
+    "book": "tt",
+    "pattern": "(?<![\\w-])omkom((?:mer|mit)?)(\\s+efter\\s+(?:\\w+\\s+){0,2}\\w*olyck\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_group",
+      "group": 1,
+      "table": {
+        "": "avled",
+        "mer": "avlider",
+        "mit": "avlidit"
+      },
+      "lower": true,
+      "template": "{mapped}{2}"
+    },
+    "why": "Write \"avled efter\"; \"omkomma\" is only for death at the time of the accident.",
+    "example": "Mannen omkom efter olyckan på sjukhuset.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Skriv inte att någon ”omkom efter” en olycka.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.kriminalvardsanstalt",
+    "book": "tt",
+    "pattern": "(?<![\\w-])kriminalvårdsanstalt\\w*",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"fängelse\", not \"kriminalvårdsanstalt\".",
+    "example": "Han sitter på en kriminalvårdsanstalt.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Skriv fängelse och inte kriminalvårdsanstalt.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.ritualslakt",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:ritualslakt\\w*|rituell\\w*\\s+slakt\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"slakt enligt judisk (koscher) eller muslimsk (halal) tradition\".",
+    "example": "Frågan om ritualslakt debatteras.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Skriv i stället om slakt enligt judisk (koscher) eller muslimsk (halal) tradition eller använd uttryck som den judiska eller muslimska slaktmetoden.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.ansvar_attentat",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:ta|tar|tog|tagit)\\s+på\\s+sig\\s+ansvaret\\s+för\\s+(?:\\w+\\s+){0,3}?(?:attentat|dåd|attack|bomb|explosion|skjutning|angrepp|terror)\\w*",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Avoid \"ta på sig ansvaret\" for an attack, as \"ansvar\" sounds good; write \"säger sig ligga bakom\".",
+    "example": "Gruppen tog på sig ansvaret för attentatet.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Undvik uttrycket ta på sig ansvaret för ett attentat eftersom ordet ansvar kan uppfattas positivt.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.tilltalad",
+    "book": "tt",
+    "pattern": "(?<![\\w-])((?:den|de|två|tre|båda|flera)\\s+)tilltalade(?![\\w-])(?!\\s+(?:mig|dig|honom|henne|oss|er|dem|varandra|inte)\\b)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1åtalade",
+    "why": "Write \"den åtalade\", not \"den tilltalade\".",
+    "example": "Den tilltalade nekade till brott.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Använd åtalad i stället.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.fristalla",
+    "book": "tt",
+    "pattern": "(?<![\\w-])friställ\\w*",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"säga upp\", not the euphemism \"friställa\".",
+    "example": "Företaget friställer 200 anställda.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Friställa är en icke vedertagen förskönande omskrivning för att säga upp.\" \"Den bör inte användas.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.sparken",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:få|får|fick|fått)\\s+sparken(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": null,
+    "why": "Write \"sägas upp\" or \"avskedas\", not \"få sparken\".",
+    "example": "Tränaren fick sparken i går.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Sparka, att få sparken, sparkas, sparka folk är uttryck som blivit schabloner med oprecist innehåll.\" \"Bör undvikas.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.menade_han",
+    "book": "tt",
+    "pattern": "(,\\s*)menade(\\s+(?:han|hon|de|hen))(?=\\s*[.!?,])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1sade\\2",
+    "why": "Write \"sade han\", not \"menade han\", for what someone said.",
+    "example": "Det här är svårt, menade han.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Undvik verbet mena som synonym till säga.\" \"Inte: Det här är svårt, menade han.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.tungt_bevapnad",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:tungt\\s+beväpna\\w*\\s+(?:rånare|polis|gärningsm)\\w*|(?:rånar|polis|gärningsm)\\w*\\s+(?:var|är)\\s+tungt\\s+beväpna\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "sub",
+      "pattern": "(?i)tungt",
+      "repl": "kraftigt"
+    },
+    "why": "Write \"kraftigt beväpnad\" of robbers and police; \"tungt beväpnad\" is a military term.",
+    "example": "Två tungt beväpnade rånare tog sig in.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Skriv inte att rånarna eller poliserna var tungt beväpnade.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.forvantas_dod",
+    "book": "tt",
+    "pattern": "(?<![\\w-])((?:döds\\w+|antalet\\s+(?:döda|dödsoffer|omkomna|skadade))(?:\\s+\\w+){0,3}?\\s+)förväntas(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1väntas",
+    "why": "Write \"väntas\" for what nobody hopes for: \"dödssiffran väntas stiga\".",
+    "example": "Dödssiffran efter skalvet förväntas stiga.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Skriv således inte: Dödssiffran efter skalvet förväntas stiga.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.neka_att",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(nek(?:a|ar|ade|at))(\\s+att\\s+(?:jag|du|han|hon|hen|vi|ni|de|det|den|detta|denna|dessa|man|alla|många|någon|något|några|ingen|inget|inga|en|ett|min|din|vår|er|hans|hennes|deras|dess|sin)\\b)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "för\\1\\2",
+    "why": "One \"förnekar att\" something was done; \"nekar\" is to refuse, or \"nekar till\" a crime.",
+    "example": "Han nekar att han begick brottet.",
+    "source": "TT-språket, Välj rätt ord (tt-spraket.tt.se/valj-ratt-ord, read 2026-12-04): \"Blanda inte ihop neka och förneka. Han nekar till brottet men han förnekar att han har begått brottet.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.decimal_singular",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(\\d+,\\d*[02-9])\\s+(timme|minut|sekund|dag|vecka|månad|miljon|miljard|krona|procentenhet)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_group",
+      "group": 2,
+      "table": {
+        "timme": "timmar",
+        "minut": "minuter",
+        "sekund": "sekunder",
+        "dag": "dagar",
+        "vecka": "veckor",
+        "månad": "månader",
+        "miljon": "miljoner",
+        "miljard": "miljarder",
+        "krona": "kronor",
+        "procentenhet": "procentenheter"
+      },
+      "lower": true,
+      "template": "{1} {mapped}"
+    },
+    "why": "A decimal number takes the plural: \"1,5 timmar\", \"1,2 miljarder\".",
+    "example": "Mötet varade i 1,5 timme.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Efter alla decimaltal används pluralis: 1,2 miljarder, 1,5 timmar.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.unit_digits",
+    "book": "tt",
+    "pattern": "(?<=[\\w,]\\s)(en|ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv)\\s+(kg|mg|km|cm|mm|dl|cl|ml|kWh?|MWh?|GWh?|TWh)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map_group",
+      "group": 1,
+      "table": {
+        "en": "1",
+        "ett": "1",
+        "två": "2",
+        "tre": "3",
+        "fyra": "4",
+        "fem": "5",
+        "sex": "6",
+        "sju": "7",
+        "åtta": "8",
+        "nio": "9",
+        "tio": "10",
+        "elva": "11",
+        "tolv": "12"
+      },
+      "lower": true,
+      "template": "{mapped} {2}"
+    },
+    "why": "Before an abbreviated unit write the number in digits: \"3 kg\", not \"tre kg\".",
+    "example": "Paketet vägde tre kg.",
+    "source": "TT-språket, Siffror (tt-spraket.tt.se/siffror, read 2026-12-04): \"Tillsammans med måttenheter skrivna som förkortningar används endast siffror: 1 kg och 7 mg.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.abbrev_points",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:[A-ZÅÄÖ]\\.)+[A-ZÅÄÖ](?:\\.(?!\\s+[A-ZÅÄÖ]|\\s*$))?(?!\\w|\\.[A-ZÅÄÖ])(?!\\.?\\s+(?:[A-ZÅÄÖ][a-zåäö]|(?:van|von|de|der|den|af|di|da|la|le)\\b))",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "str_replace",
+      "old": ".",
+      "new": ""
+    },
+    "why": "No points in an abbreviation: \"USA\", \"SAS\", even where the name's owner writes them.",
+    "example": "Han bor i U.S.A. och jobbar på S.A.S. i dag.",
+    "source": "TT-språket, Skiljetecken (tt-spraket.tt.se/skiljetecken, read 2026-12-04): \"TT använder inte punkt i förkortningar, även om omnämnda personer, företag, myndigheter eller organisationer själva gör det.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.abbrev_definite_colon",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:([Tt]v|[Vv]d|[Cc]d|[Dd]vd|[Pp]c)(ns?)|([Gg]ps|[Ss]ms)(e[nt]s?))(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "join_groups",
+      "sep": ":"
+    },
+    "why": "The definite form of an abbreviation takes a colon: \"tv:n\", \"vd:n\", \"sms:et\".",
+    "example": "Vdn sade att tvn var trasig.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Bestämd form av initialförkortning skrivs med kolon före ändelsen: tv:n, vd:n.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.party_caps",
+    "book": "tt",
+    "pattern": "(?<![\\w-])([A-ZÅÄÖ][a-zåäö]+\\s)\\((s|sd|v|mp|m|kd|c|l|fp)\\)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "upper_group",
+      "group": 2,
+      "template": "{1}({upper})"
+    },
+    "why": "A party after a name is in capitals: \"(S)\", \"(SD)\", \"(M)\".",
+    "example": "Det sade Magdalena Andersson (s) i går.",
+    "source": "TT-språket, Förkortningar (tt-spraket.tt.se/forkortningar, read 2026-12-04): \"Förkortningar som endast anger en persons partitillhörighet skrivs normalt inom parentes: (S), (SD) och (V).\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.sa_kallad_quotes",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(så\\s+kallad[et]?\\s+)[”\\\"»]\\s*([^”\\\"«»\\n]{1,60}?)\\s*[”\\\"«]",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1\\2",
+    "why": "No quotation marks after \"så kallad\": the words say it already.",
+    "example": "Den så kallade ”lagen” gäller.",
+    "source": "TT-språket, Skiljetecken (tt-spraket.tt.se/skiljetecken, read 2026-12-04): \"Citattecken sätts inte ut efter så kallad.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.it_lower",
+    "book": "tt",
+    "pattern": "(?<![\\w-])IT(?=-[a-zåäö])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "it",
+    "why": "Write \"it\" in lower case: \"it-avdelning\", \"it-chef\".",
+    "example": "Hon leder IT-avdelningen.",
+    "source": "TT-språket, It-termer, sociala medier (tt-spraket.tt.se/it-termer-sociala-medier, read 2026-12-04): \"Vad gäller förkortningen av it avviker TT från datatermgruppen och har efter samråd med andra stora nyhetsredaktioner valt att skriva förkortningen med gemener.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.it_hyphen",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(it)(chef|avdelning|bolag|bransch|företag|konsult|säkerhet|system|stöd|tekniker|sektor|politik|infrastruktur|lösning|utbildning|kunskap|projekt|miljö)(\\w*)",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1-\\2\\3",
+    "why": "In a compound \"it\" takes a hyphen: \"it-chef\", \"it-avdelning\".",
+    "example": "Bolagets itchef slutade.",
+    "source": "TT-språket, It-termer, sociala medier (tt-spraket.tt.se/it-termer-sociala-medier, read 2026-12-04): \"För att undvika missförstånd vid sammansättningar bör it följas av bindestreck: it-avdelning etc.\"",
+    "fault": true,
+    "tags": [
+      "advice"
+    ]
+  },
+  {
+    "name": "sv.tt.internet_caps",
+    "book": "tt",
+    "pattern": "(?<=[a-zåäö,] )Internet(?![\\w-])(?!\\s+(?:Explorer|Archive)\\b)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "internet",
+    "why": "Write \"internet\" in lower case.",
+    "example": "Han surfade på Internet hela natten.",
+    "source": "TT-språket, It-termer, sociala medier (tt-spraket.tt.se/it-termer-sociala-medier, read 2026-12-04): \"Sedan mitten av 2010-talet skriver TT internet med gemen begynnelsebokstav, tidigare versal.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.mejl",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:[Ee]-)?mail(a|ar|ade|at|en|et|ens|ets|s|adress\\w*)?(?![\\w-])(?!\\.\\w)",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "mejl\\1",
+    "why": "Write \"mejl\" and \"mejla\", not \"mail\" and \"maila\".",
+    "example": "Jag mailade dig ett mail.",
+    "source": "TT-språket, It-termer, sociala medier (tt-spraket.tt.se/it-termer-sociala-medier, read 2026-12-04): \"Vi använder e-posta och mejla som synonymer, däremot inte stavningarna mail och maila.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.place_names",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?<!of )(Helsinki|Turku|Oulu|Beijing)(s?)(?![\\w-])(?!\\s+[A-ZÅÄÖ])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "map_genitive",
+      "group": 1,
+      "genitive_group": 2,
+      "table": {
+        "Burma": "Myanmar",
+        "Vitryssland": "Belarus",
+        "Helsinki": "Helsingfors",
+        "Turku": "Åbo",
+        "Oulu": "Uleåborg",
+        "Beijing": "Peking"
+      }
+    },
+    "why": "Use the Swedish name: \"Helsingfors\", \"Åbo\", \"Uleåborg\", \"Peking\".",
+    "example": "Hon flög från Beijing till Helsinki.",
+    "source": "TT-språket, Ordsnabben – exempel A-Ö (tt-spraket.tt.se/ordsnabben, read 2026-12-04): \"Helsingfors – inte Helsinki\" \"Åbo – inte Turku\" \"Uleåborg – inte Oulu\" \"Peking – inte Beijing\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.kings",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:Gustaf(?=\\s+(?:Vasa|I|II|III|IV)\\b)|Carl(?=\\s+(?:IX|X|XI|XII|XIII|XIV)\\b))",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "Gustaf": "Gustav",
+        "Carl": "Karl"
+      },
+      "lower": false
+    },
+    "why": "Older Swedish kings take the traditional spelling: \"Gustav Vasa\", \"Karl XII\".",
+    "example": "Carl XII dog vid Fredriksten.",
+    "source": "TT-språket, Namn och titlar (tt-spraket.tt.se/namn-och-titlar, read 2026-12-04): \"Äldre historiska kungligheter i Sverige skrivs av TT med traditionell svensk stavning – Gustav Vasa, drottning Kristina, Gustav II Adolf, Karl XII, Karl XIV Johan – även om personerna själva skrev sina namn på annat sätt.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.alzheimer",
+    "book": "tt",
+    "pattern": "(?<!Alois )(?<=[a-zåäö,] )Alzheimer(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": "alzheimer",
+    "why": "Write \"alzheimer\" or \"Alzheimers sjukdom\", not \"Alzheimer\".",
+    "example": "Hans mor har Alzheimer sedan länge.",
+    "source": "TT-språket, Ordsnabben – exempel A-Ö (tt-spraket.tt.se/ordsnabben, read 2026-12-04): \"alzheimer eller Alzheimers sjukdom – inte Alzheimer\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.magnetrontgen",
+    "book": "tt",
+    "pattern": "(?<![\\w-])magnetröntgen\\w*",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "map",
+      "table": {
+        "magnetröntgen": "undersökning med magnetkamera"
+      },
+      "lower": true,
+      "allow_missing": true
+    },
+    "why": "Write \"undersökning med magnetkamera\"; the method uses no x-rays.",
+    "example": "Hon gjorde en magnetröntgen av knät.",
+    "source": "TT-språket, Ordsnabben – exempel A-Ö (tt-spraket.tt.se/ordsnabben, read 2026-12-04): \"undersökning med magnetkamera – inte magnetröntgen\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.kind_letter_caps",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(?:[abcdek]-vitamin|t-tröj)\\w*",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "upper_first"
+    },
+    "why": "A letter that names a category is a capital: \"C-vitamin\", \"T-tröja\".",
+    "example": "Hon tog c-vitamin och en ny t-tröja.",
+    "source": "TT-språket, Ordsnabben – exempel A-Ö (tt-spraket.tt.se/ordsnabben, read 2026-12-04): \"C-vitamin – inte c-vitamin\" \"T-tröja – inte t-tröja\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.virus_lower",
+    "book": "tt",
+    "pattern": "(?<![Ff]loden )(?<!\\bi )(?<=[a-zåäö,] )Ebola(?!floden)\\w*|(?<![\\w-])SARS-CoV-2",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "lower"
+    },
+    "why": "Virus names take lower case: \"ebola\", \"sars-cov-2\".",
+    "example": "Han smittades av Ebola i fjol.",
+    "source": "TT-språket, Medicin (tt-spraket.tt.se/medicin, read 2026-12-04): \"Virus skrivs med gemen begynnelsebokstav: ebola (trots att namnet härleds till den afrikanska floden Ebola), sars-cov-2.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.old_country_names",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(Burma|Vitryssland)(s?)(?![\\w-])",
+    "ignorecase": false,
+    "multiline": false,
+    "replace": {
+      "op": "map_genitive",
+      "group": 1,
+      "genitive_group": 2,
+      "table": {
+        "Burma": "Myanmar",
+        "Vitryssland": "Belarus",
+        "Helsinki": "Helsingfors",
+        "Turku": "Åbo",
+        "Oulu": "Uleåborg",
+        "Beijing": "Peking"
+      }
+    },
+    "why": "Use the country's present name: \"Myanmar\", \"Belarus\".",
+    "example": "Han reste till Burma och Vitryssland.",
+    "source": "TT-språket, Stat och nationalitet (tt-spraket.tt.se/stat-och-nationalitet, read 2026-12-04): \"Myanmar (tidigare Burma)\" \"Belarus (tidigare Vitryssland)\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.nytt_rekord",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(sätt(?:a|er|s)|satte|satts?)\\s+nytt\\s+((?:[a-zåäö]+\\s+)?[a-zåäö]*rekord)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": "\\1 \\2",
+    "why": "A record set is new by itself: \"satte svenskt rekord\", not \"satte nytt svenskt rekord\".",
+    "example": "Han satte nytt svenskt rekord.",
+    "source": "TT-språket, Sport (tt-spraket.tt.se/sport, read 2026-12-04): \"Han satte svenskt rekord med 3.39,46 alltså inte: Han satte nytt svenskt rekord.\"",
+    "fault": true,
+    "tags": []
+  },
+  {
+    "name": "sv.tt.stoppa_fran",
+    "book": "tt",
+    "pattern": "(?<![\\w-])(stopp(?:a|ar|ade|at|as|ades))(\\s+(?:\\S+\\s+){1,3}?från\\s+att)(?![\\w-])",
+    "ignorecase": true,
+    "multiline": false,
+    "replace": {
+      "op": "sub_group",
+      "group": 1,
+      "pattern": "(?i)^stopp",
+      "repl": "hindr",
+      "template": "{subbed}{2}"
+    },
+    "why": "Write \"hindra någon från att\", not the English \"stoppa någon från att\".",
+    "example": "Ingenting kan stoppa honom från att vinna.",
+    "source": "TT-språket, Engelska till svenska (tt-spraket.tt.se/engelska-till-svenska, read 2026-12-04): \"Att stoppa någon från att göra något är dålig svenska. Hindra någon, heter det.\"",
+    "fault": true,
+    "tags": []
+  }
+]

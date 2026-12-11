@@ -1,0 +1,44 @@
+# Supplemental modern Swedish words, loans, and abbreviations (post-2017 / outside SALDO 2017).
+# Kept separate from `saldo.tsv` so SALDO remains a clean, reproducible CC BY 4.0 build.
+# License: MIT (spraklint)
+# format: word<TAB>tags  (omit tags to default to `o`; see saldo.tsv header for tag legend)
+aik	o
+ajvar	nu
+antihistamin	nu,nn
+badmintonracket	nu,nn,cmp
+beats	no
+bilbarnstol	nu,cmp
+bilbarnstolar	no,cmp
+bilbarnstolen	no,cmp
+bordtennisracket	nu,nn,cmp
+bvc	o
+bygglag	nu,nn,cmp
+carbonara	nu
+dari	o
+fattoush	nu
+futsal	nu
+halloumi	nu
+ifk	o
+indiepop	nu
+injera	nu
+kibbeh	nu
+loppis	nu,nn
+manga	nu
+mujadara	nu
+padel	nu
+padelbanan	no,cmp
+padelracket	nu,nn,cmp
+pierogi	no
+podcast	nu
+podcasten	no
+podcasts	no
+quinoa	nu
+racket	nu,nn
+sarma	nu
+shakshuka	nu
+sneakers	no
+stroganoff	nu
+synthpop	nu
+synthwave	nu
+tennisracket	nu,nn,cmp
+yrkesår	nn,no,cmp

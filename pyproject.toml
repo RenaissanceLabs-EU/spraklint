@@ -1,0 +1,21 @@
+[project]
+name = "spraklint"
+version = "0.2.0"
+description = "Fast single-pass Swedish text linter: declarative style rules, document stats, and corpus leanings."
+readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "CREDITS.md"]
+requires-python = ">=3.9"
+
+[project.scripts]
+spraklint = "spraklint.cli:main"
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["spraklint"]
+
+[tool.setuptools.package-data]
+spraklint = ["data/*.json", "data/*.tsv"]

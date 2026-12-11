@@ -1,0 +1,130 @@
+[
+  {
+    "name": "sv.consistency.idag",
+    "variants": [
+      {
+        "label": "idag",
+        "tokens": [
+          "idag"
+        ]
+      },
+      {
+        "label": "i dag",
+        "tokens": [
+          "i",
+          "dag"
+        ]
+      }
+    ],
+    "why": "Mixes \"idag\" and \"i dag\" in the same text; pick one form and stay consistent.",
+    "example": "Idag regnar det, men i dag ska vi ändå gå ut.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23289, read 2026-12-04): both forms are accepted if used consistently.",
+    "fault": true,
+    "tags": [
+      "advice",
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.consistency.istallet",
+    "variants": [
+      {
+        "label": "istället",
+        "tokens": [
+          "istället"
+        ]
+      },
+      {
+        "label": "i stället",
+        "tokens": [
+          "i",
+          "stället"
+        ]
+      }
+    ],
+    "why": "Mixes \"istället\" and \"i stället\" in the same text; stay consistent.",
+    "example": "Vi gick istället dit, och i stället blev det lugnt.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/18357, read 2026-12-04): both forms are accepted if used consistently.",
+    "fault": true,
+    "tags": [
+      "advice",
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.consistency.sa_sade",
+    "variants": [
+      {
+        "label": "sa",
+        "tokens": [
+          "sa"
+        ]
+      },
+      {
+        "label": "sade",
+        "tokens": [
+          "sade"
+        ]
+      }
+    ],
+    "why": "Mixes \"sa\" and \"sade\" in the same text; pick one form and stay consistent.",
+    "example": "Hon sa ja först, men sedan sade hon nej.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/24441, read 2026-12-04): both \"sa\" and \"sade\" are accepted in writing; stay consistent.",
+    "fault": true,
+    "tags": [
+      "advice",
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.consistency.ska_skall",
+    "variants": [
+      {
+        "label": "ska",
+        "tokens": [
+          "ska"
+        ]
+      },
+      {
+        "label": "skall",
+        "tokens": [
+          "skall"
+        ]
+      }
+    ],
+    "why": "Mixes \"ska\" and \"skall\" in the same text; stay consistent.",
+    "example": "Vi ska börja nu och skall vara klara i kväll.",
+    "source": "Språkrådet / Snabba skrivregler: both \"ska\" and \"skall\" are accepted if used consistently.",
+    "fault": true,
+    "tags": [
+      "advice",
+      "skip_in_quotes"
+    ]
+  },
+  {
+    "name": "sv.consistency.framforallt",
+    "variants": [
+      {
+        "label": "framförallt",
+        "tokens": [
+          "framförallt"
+        ]
+      },
+      {
+        "label": "framför allt",
+        "tokens": [
+          "framför",
+          "allt"
+        ]
+      }
+    ],
+    "why": "Mixes \"framförallt\" and \"framför allt\" in the same text; stay consistent.",
+    "example": "Det gäller framförallt barn, men framför allt äldre.",
+    "source": "Språkrådet, Frågelådan (frageladan.isof.se/faqs/23289, read 2026-12-04): both forms are accepted if used consistently.",
+    "fault": true,
+    "tags": [
+      "advice",
+      "skip_in_quotes"
+    ]
+  }
+]
